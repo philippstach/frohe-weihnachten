@@ -15,7 +15,6 @@
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
 @font-face{font-family:"Courier Prime";font-weight:400;font-display:swap;src:url(fonts/courier-prime-400.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-weight:300 700;font-display:swap;src:url(fonts/jetbrains-mono.woff2) format("woff2")}
-@font-face{font-family:"La Belle Aurore";font-weight:400;font-display:swap;src:url(fonts/la-belle-aurore.woff2) format("woff2")}
 
 :root{
   /* Idee: eine ruhige, schneeweiße Karte in Tannengrün mit einem einzigen Rot.
@@ -32,7 +31,6 @@
   --text:"Barlow","Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --tipp:"Courier Prime","Courier New",Courier,monospace;
-  --hand:"La Belle Aurore","Bradley Hand","Segoe Script",cursive;
   --rand:22px;
   color-scheme:light;
 }
@@ -49,7 +47,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--rot);outline-offset:3px}
 .klein{font:600 14px/1.2 var(--display);letter-spacing:.14em;text-transform:uppercase}
-.leise{background:none;border:0;padding:10px 0;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:3px;opacity:.75;text-align:left}
 
 /* ───────── Start: die Karte ───────── */
 #start{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden auto;
@@ -69,7 +66,6 @@ a{color:inherit}
 .knopf .kt{position:relative}
 .knopf:disabled{cursor:default}
 .datei{margin-top:10px;font:400 13.5px/1.3 var(--mono);opacity:.72}
-.abholen .leise{display:block;margin-top:2px;padding:8px 0}
 .wald{position:absolute;left:0;right:0;bottom:0;height:46px;pointer-events:none;background:repeat-x 50% 100%/auto 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='64'%3E%3Cg fill='%230f3a2c'%3E%3Cg opacity='.2'%3E%3Cpath d='M8 64 31 12l23 52zM84 64l20-60 20 60zM150 64l26-44 26 44zM204 64l17-54 17 54z'/%3E%3C/g%3E%3Cpath d='M40 64l17-40 17 40zM112 64l22-50 22 50zM186 64l15-34 15 34zM0 64l12-28 12 28z'/%3E%3C/g%3E%3C/svg%3E")}
 
 /* Geschenkanhänger */
@@ -79,7 +75,6 @@ a{color:inherit}
 .etikett::before{content:"";position:absolute;top:10px;left:50%;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--schnee);box-shadow:0 0 0 3px rgba(31,28,43,.16)}
 .etikett .fz{font:600 11px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;opacity:.65;margin-top:6px}
 .etikett .tp{font:400 17px/1.12 var(--tipp)}
-.etikett .hs{font:400 27px/1 var(--hand);color:var(--stempel);margin-top:2px}
 @keyframes pendel{0%,100%{transform:rotate(2.4deg)}50%{transform:rotate(-2.4deg)}}
 @keyframes fall{to{transform:translateY(115vh) rotate(38deg)}}
 
@@ -98,7 +93,6 @@ a{color:inherit}
 #status{font-size:12.5px;line-height:1.4;transition:opacity .6s}
 #status span{display:block;opacity:.6}
 #status b{display:block;font-weight:500;font-size:15px;color:#ff6b58;font-variant-numeric:tabular-nums}
-#skip{flex:none;min-height:42px;padding:0 15px;border:1px solid currentColor;border-radius:5px;background:none;font:500 15px/1 var(--text);opacity:.8}
 .werte{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;margin-top:22px;opacity:0;transition:opacity .7s}
 #sog.laeuft .werte{opacity:1}
 .zl{display:block;font:600 13.5px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;opacity:.6}
@@ -187,8 +181,6 @@ a{color:inherit}
 .felder>.halb{grid-column:auto}
 .felder dt{font:600 12.5px/1.2 var(--display);letter-spacing:.13em;text-transform:uppercase;opacity:.75}
 .felder dd{margin-top:3px;padding:2px 0 5px;border-bottom:1px dotted rgba(31,28,43,.55);font:400 19px/1.25 var(--tipp)}
-.felder .sig{position:relative;height:50px;font:400 44px/1 var(--hand);color:var(--stempel)}
-.felder .sig span{position:absolute;left:10px;bottom:-6px;transform:rotate(-4deg);transform-origin:0 100%;white-space:nowrap}
 .b3 .klein{opacity:.75;font-size:12.5px}
 .stunden{list-style:none;margin-top:6px}
 .stunden li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid rgba(31,28,43,.32)}
@@ -221,9 +213,7 @@ a{color:inherit}
 .pdfs em{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;border-radius:5px;background:var(--rot);color:#fff;font:600 15px/1 var(--display);letter-spacing:.12em;font-style:normal}
 .notiz{margin-top:14px;font-size:16px;opacity:.75}
 .gruss{position:relative;margin:56px calc(-1 * var(--rand)) 0;padding:0 var(--rand) calc(env(safe-area-inset-bottom) + 86px)}
-.gruss p:first-child{font:700 34px/1 var(--display)}
-.gruss .hand{margin-top:8px;font:400 46px/1.1 var(--hand);color:var(--stempel)}
-.gruss .leise{margin-top:20px}
+.gruss p{font:700 34px/1.05 var(--display)}
 
 /* ───────── iPad und größer ───────── */
 @media (min-width:700px){
@@ -238,7 +228,6 @@ a{color:inherit}
   .abholen{margin-top:34px}
   .knopf{width:auto;min-width:380px;display:inline-flex;min-height:74px;font-size:25px;padding:0 26px 0 30px}
   .datei{font-size:16px;margin-top:14px}
-  .leise{font-size:19px}
   .wald{height:92px}
   .anhaenger{right:calc(env(safe-area-inset-right) + 9vw);width:206px}
   .schnur{height:calc(env(safe-area-inset-top) + 80px);width:3px;margin-bottom:-24px}
@@ -246,12 +235,10 @@ a{color:inherit}
   .etikett::before{top:15px;width:18px;height:18px;margin-left:-9px}
   .etikett .fz{font-size:15px}
   .etikett .tp{font-size:26px}
-  .etikett .hs{font-size:42px}
 
   #sog{display:grid;grid-template:auto 1fr/minmax(300px,36%) 1fr;column-gap:56px;padding-top:calc(env(safe-area-inset-top) + 30px);padding-bottom:calc(env(safe-area-inset-bottom) + 30px)}
   .kopf{grid-column:1/-1}
   #status{font-size:15px}#status b{font-size:19px}
-  #skip{min-height:48px;font-size:18px;padding:0 20px}
   .werte{grid-template-columns:1fr;align-content:start;gap:40px;margin-top:44px}
   .zl{font-size:16px}.zn{font-size:76px}.zv{font-size:14px}
   #log{margin-top:40px;font-size:16px}
@@ -282,7 +269,6 @@ a{color:inherit}
   .b3{transition-delay:.72s}
   .felder{gap:19px 22px}
   .felder dt{font-size:14px}.felder dd{font-size:22px}
-  .felder .sig{height:62px;font-size:54px}
   .b3 .klein{font-size:14px}
   .stunden b{font-size:21px}
   .stunden li>div>span{font-size:17px}
@@ -303,7 +289,7 @@ a{color:inherit}
   .pdfs b{font-size:40px}.pdfs small{font-size:18px}
   .notiz{font-size:18px}
   .gruss{margin-top:80px;padding-bottom:calc(env(safe-area-inset-bottom) + 136px)}
-  .gruss p:first-child{font-size:46px}.gruss .hand{font-size:64px}
+  .gruss p{font-size:46px}
 }
 /* Querformat am iPad: Zahlen und Protokoll nebeneinander bleibt, Karte wird kompakter */
 @media (min-width:700px) and (orientation:landscape){
@@ -322,7 +308,7 @@ a{color:inherit}
   .schnur{height:calc(env(safe-area-inset-top) + 24px)}
   .etikett{padding:31px 8px 11px;gap:1px}
   .etikett .fz{margin-top:4px}
-  .etikett .tp{font-size:14.5px}.etikett .hs{font-size:22px}
+  .etikett .tp{font-size:14.5px}
   .lead{font-size:17.5px;margin-top:10px}
   .abholen{margin-top:14px}
   .knopf{min-height:56px}
@@ -345,7 +331,7 @@ a{color:inherit}
 <main id="start">
   <div class="anhaenger" aria-hidden="true">
     <i class="schnur"></i>
-    <div class="etikett"><span class="fz">Für</span><span class="tp">Mama<br>und Papa</span><span class="fz">von</span><span class="hs">Philipp</span></div>
+    <div class="etikett"><span class="fz">Für</span><span class="tp">Mama<br>und Papa</span><span class="fz">von</span><span class="tp">Philipp</span></div>
   </div>
   <p class="marke klein">Heiligabend 2026</p>
   <div class="luft"></div>
@@ -353,8 +339,7 @@ a{color:inherit}
   <p class="lead">Deshalb liegt es hier für euch bereit. Einmal tippen, und ihr habt euren Gutschein.</p>
   <div class="abholen">
     <button id="los" class="knopf" type="button"><span class="kf"></span><span class="kt" id="kt">Gutschein öffnen</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5.5-5.5L12 15l5.5-5.5M4.5 20.5h15"/></svg></button>
-    <p class="datei" id="datei">Gutschein.pdf · 1 Seite · 184 KB</p>
-    <button id="sprung" class="leise" type="button" hidden>Schon gesehen? Direkt zum Geschenk</button>
+    <p class="datei" id="datei">Gutschein.pdf · 1 Seite · 180 KB</p>
   </div>
   <div class="wald" aria-hidden="true"></div>
 </main>
@@ -363,7 +348,6 @@ a{color:inherit}
 <section id="sog" hidden aria-label="Gespielter Datenabfluss">
   <div class="kopf">
     <p id="status"><span>Gutschein.pdf · geladen</span><b id="mehr">+ 1 weitere Datei</b></p>
-    <button id="skip" type="button">Abkürzen</button>
   </div>
   <div class="werte" aria-hidden="true">
     <div class="z"><span class="zl">Fotos</span><span class="zn" id="z0">0</span><span class="zv">von 4.812</span><i><u></u></i></div>
@@ -443,20 +427,19 @@ a{color:inherit}
         <div><dt>3. Umfang</dt><dd>4 × 90 Minuten</dd></div>
         <div><dt>4. Ort</dt><dd>bei euch zu Hause</dd></div>
         <div class="halb"><dt>5. Ausgestellt am</dt><dd>24.12.2026</dd></div>
-        <div class="halb"><dt>6. Einzulösen bis</dt><dd>30.06.2027</dd></div>
-        <div><dt>7. Unterschrift des Fahrlehrers</dt><dd class="sig"><span>Philipp</span></dd></div>
+        <div class="halb"><dt>6. Einzulösen bis</dt><dd>23.12.2027</dd></div>
       </dl>
     </section>
 
     <section class="blatt b3">
-      <h3 class="klein">8. Fahrstunden</h3>
+      <h3 class="klein">7. Fahrstunden</h3>
       <ol class="stunden">
         <li><span class="kl">1</span><div><b>Passwörter und <span class="nw">E-Mail</span></b><span>Passwörter-App einrichten, <span class="nw">E-Mail-</span> und Apple-Konto doppelt sichern</span></div></li>
         <li><span class="kl">2</span><div><b>Betrug, Einkaufen und Bezahlen</b><span>Falsche Nachrichten und falsche Shops erkennen</span></div></li>
         <li><span class="kl">3</span><div><b>iPhone, iPad und eine Überraschung</b><span>Tricks, Fotos, WhatsApp und die App „halbe halbe“</span></div></li>
         <li><span class="kl">4</span><div><b>Notfall und eure Wahl</b><span>Notfallkontakte, Nachlass und zwei Wunschthemen</span></div></li>
       </ol>
-      <div class="bemerkung"><p class="klein">9. Bemerkungen</p><p>Ohne Prüfung. Mit Kaffee und Kuchen.</p></div>
+      <div class="bemerkung"><p class="klein">8. Bemerkungen</p><p>Ohne Prüfung. Mit Kaffee und Kuchen.</p></div>
     </section>
   </article>
 
@@ -485,9 +468,7 @@ a{color:inherit}
   </section>
 
   <footer class="gruss">
-    <p>Frohe Weihnachten!</p>
-    <p class="hand">Euer Philipp</p>
-    <button id="nochmal" class="leise" type="button">Nochmal von vorn</button>
+    <p>Frohe Weihnachten!<br>Euer Philipp</p>
     <div class="wald" aria-hidden="true"></div>
   </footer>
 </div>
@@ -593,7 +574,7 @@ const tippe = (el, text, takt, dann) => {
 const los = () => {
   if ($('los').disabled) return;
   ton(); $('los').disabled = true; $('los').classList.add('laedt');
-  $('kt').textContent = 'Gutschein.pdf wird geladen …'; $('sprung').hidden = true; $('datei').hidden = false;
+  $('kt').textContent = 'Gutschein.pdf wird geladen …';
   piep(660, .14);
   spaeter(1750, () => { $('kt').textContent = 'Geladen'; $('datei').textContent = 'Gutschein.pdf · geladen'; piep(880, .18); });
   spaeter(2450, schreck);
@@ -669,21 +650,9 @@ const aufloesen = () => {
   requestAnimationFrame(flug);
 };
 
-/* Abkürzen: sofort zur Entwarnung */
-const abkuerzen = () => {
-  stopp(); aufgeloest = true;
-  body.dataset.akt = 'aus';
-  sog.hidden = false; start.classList.add('infiziert');
-  sog.classList.add('laeuft', 'still', 'ende', 'hell');
-  $('s1').textContent = ''; $('s1').classList.remove('tippt');
-  $('s2t').textContent = 'Nur Spaß'; $('s2t').classList.remove('tippt');
-  landen();
-};
-
 /* 5 · Das Geschenk */
 const geschenk = () => {
   stopp();
-  try { localStorage.setItem('xmas-seen', '1'); } catch (e) {}
   sog.hidden = true; start.hidden = true; $('geschenk').hidden = false;
   body.dataset.akt = 'geschenk'; scrollTo(0, 0);
   const schein = $('schein');
@@ -692,14 +661,8 @@ const geschenk = () => {
 };
 
 $('los').addEventListener('click', los);
-$('skip').addEventListener('click', abkuerzen);
 $('weiter').addEventListener('click', geschenk);
-$('sprung').addEventListener('click', geschenk);
-$('nochmal').addEventListener('click', () => { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} location.reload(); });
 
-let gesehen = false;
-try { gesehen = localStorage.getItem('xmas-seen') === '1'; } catch (e) {}
-if (gesehen) { $('sprung').hidden = false; $('datei').hidden = true; }
 if (location.hash === '#geschenk') geschenk();
 })();
 </script>
