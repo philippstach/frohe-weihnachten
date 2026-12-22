@@ -4,485 +4,704 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ein Weihnachtsgruß für euch</title>
+<meta name="claude:search" content="Eine Weihnachtskarte als Webseite: Nach einem Tipp auf den Gutschein spielt die Seite kurz einen vorgetäuschten Datenabfluss vor und löst ihn mit einem Zwinkern auf. Danach zeigt sie einen Gutschein im Stil eines alten rosa Führerscheins, eine kurze Erklärung und drei PDFs zum Mitnehmen. Eigene Darstellung für Handy und Tablet.">
 <meta name="robots" content="noindex,nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f1f4ef">
 <style>
-:root{--night:#0b2a22;--pine:#14513f;--gold:#f6c453;--red:#d7263d;--snow:#fbf8f1;--muted:#b9cfc6;color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%}
-body{background:var(--night);color:var(--snow);font:17px/1.5 Fredoka,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:48px;padding:12px 26px;font-weight:600}
-button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.scene{position:fixed;inset:0;display:none;z-index:2;padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 20px) calc(env(safe-area-inset-left) + 20px)}
-.scene.on{display:flex}
-.center{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
-h1{font-size:clamp(30px,8vw,48px);line-height:1.05;margin:0;font-weight:700}
-h2{font-size:clamp(24px,6vw,34px);line-height:1.1;margin:0 0 10px;font-weight:700}
-p{margin:0}
-.muted{color:var(--muted)}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(fonts/barlow-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
+@font-face{font-family:"Courier Prime";font-weight:400;font-display:swap;src:url(fonts/courier-prime-400.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:300 700;font-display:swap;src:url(fonts/jetbrains-mono.woff2) format("woff2")}
+@font-face{font-family:"La Belle Aurore";font-weight:400;font-display:swap;src:url(fonts/la-belle-aurore.woff2) format("woff2")}
 
-/* Start */
-#start{background:radial-gradient(120% 80% at 50% 0%,#1d6b52 0%,var(--night) 70%)}
-#gift{width:min(62vw,300px);height:auto;animation:wobble 2.4s ease-in-out infinite;cursor:pointer;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
-@keyframes wobble{0%,100%{transform:rotate(0) scale(1)}40%{transform:rotate(-4deg) scale(1.03)}60%{transform:rotate(4deg) scale(1.03)}}
-.btn-gold{background:var(--gold);color:#3a2a00;box-shadow:0 6px 0 #b8892a}
-.btn-gold:active{transform:translateY(4px);box-shadow:0 2px 0 #b8892a}
-.btn-ghost{background:transparent;color:var(--muted);text-decoration:underline;min-height:44px;padding:8px 12px;font-weight:500}
-#loading{font-size:15px;color:var(--muted);height:22px}
-
-/* Hack */
-#hack{background:#050505;overflow:hidden;font-family:VT323,ui-monospace,monospace;padding:0}
-#hack.calm{background:radial-gradient(120% 80% at 50% 0%,#1d6b52 0%,var(--night) 70%)}
-#hack.calm #term,#hack.calm #scan{display:none}
-#dl{position:absolute;left:50%;top:46%;width:min(90vw,420px);transform:translate(-50%,-50%);background:#fbfbfb;color:#111;border-radius:16px;font-family:system-ui,sans-serif;font-size:15px;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden;z-index:3}
-#dl.gone{display:none}
-#dl h4{margin:0;padding:13px 16px;background:#e9e9ee;font-size:15px;display:flex;align-items:center;gap:8px}
-#dl.evil{box-shadow:0 0 40px rgba(215,38,61,.7)}
-#dl.evil h4{background:var(--red);color:#fff}
-.row{padding:8px 16px;border-top:1px solid #e3e3e3;animation:rowin .16s ease-out}
-@keyframes rowin{from{opacity:0;transform:translateY(-8px)}}
-.row span{display:flex;justify-content:space-between;gap:8px;font-weight:600}
-.row em{font-style:normal;font-weight:400;color:#666;font-variant-numeric:tabular-nums;flex:none}
-.row i{display:block;height:6px;background:#ddd;border-radius:3px;margin-top:5px;overflow:hidden}
-.row i u{display:block;height:100%;width:0;background:#2a7de1;transition:width linear}
-.row.bad b{color:#c1121f;font-family:ui-monospace,monospace;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row.bad i u{background:#d7263d}
-#hack.shake{animation:shake .18s steps(2) infinite}
-@keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(-6px,3px) skewX(2deg)}50%{transform:translate(5px,-4px)}75%{transform:translate(-3px,-2px) skewX(-3deg)}100%{transform:translate(4px,2px)}}
-#flash{position:absolute;inset:0;background:var(--red);opacity:0;pointer-events:none}
-#hack.alarm #flash{animation:flash .5s steps(1) infinite}
-@keyframes flash{0%{opacity:.55}50%{opacity:0}}
-#term{position:absolute;inset:0;opacity:.9;padding:calc(env(safe-area-inset-top) + 14px) 14px 14px;color:#39ff6a;font-size:19px;line-height:1.15;white-space:pre-wrap;overflow:hidden;text-shadow:0 0 6px rgba(57,255,106,.7)}
-#term .bad{color:#ff4d5e;text-shadow:0 0 6px rgba(255,77,94,.8)}
-#scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 2px,transparent 2px 4px)}
-#pops{position:absolute;inset:0;pointer-events:none;z-index:2}
-.pop{position:absolute;width:min(74vw,290px);background:#f2f2f2;color:#111;border:2px solid #111;box-shadow:6px 6px 0 rgba(0,0,0,.6);font-family:system-ui,sans-serif;font-size:15px;animation:popin .18s ease-out}
-.pop b{display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:6px 10px;font-size:13px;letter-spacing:.02em}
-.pop span{display:block;padding:10px 12px 12px;font-weight:600}
-@keyframes popin{from{transform:scale(.4) rotate(var(--r));opacity:0}to{transform:scale(1) rotate(var(--r));opacity:1}}
-#ransom{position:absolute;left:50%;top:50%;width:min(92vw,460px);transform:translate(-50%,-50%);background:#120000;border:3px solid var(--red);color:#fff;padding:20px 18px;text-align:center;display:none;box-shadow:0 0 40px rgba(215,38,61,.8);z-index:10}
-#ransom.on{display:block;animation:popin .25s ease-out;--r:0deg}
-#ransom h3{margin:0;font-size:34px;line-height:1;color:#ff4d5e;letter-spacing:.03em}
-#ransom p{font-family:system-ui,sans-serif;font-size:15px;margin:10px 0}
-#count{font-size:76px;line-height:1;color:#fff;text-shadow:0 0 18px #ff2a3d}
-.bar{font-family:system-ui,sans-serif;font-size:13px;text-align:left;margin:8px 0}
-.bar i{display:block;height:10px;background:#3a0a10;margin-top:3px}
-.bar i u{display:block;height:100%;width:0;background:#ff4d5e;text-decoration:none;transition:width .3s}
-#pay{background:var(--red);color:#fff;margin-top:12px;border-radius:4px;font-family:system-ui,sans-serif;letter-spacing:.04em;animation:pulse .6s ease-in-out infinite alternate}
-@keyframes pulse{to{transform:scale(1.05)}}
-#skip{position:absolute;right:calc(env(safe-area-inset-right) + 8px);bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:9;background:rgba(255,255,255,.12);color:rgba(255,255,255,.6);font:500 13px Fredoka,system-ui,sans-serif;min-height:40px;padding:8px 14px}
-
-/* Reveal */
-#reveal{background:radial-gradient(120% 80% at 50% 30%,#1d6b52 0%,var(--night) 70%)}
-#wink{width:min(44vw,190px);height:auto;transform:scale(0) rotate(-40deg);transition:transform .8s cubic-bezier(.3,1.7,.5,1)}
-#wink.show{transform:none}
-#wink .eye{transform-origin:78px 50px;animation:wink 2.8s ease-in-out infinite}
-@keyframes wink{0%,50%,100%{transform:scaleY(1)}58%,78%{transform:scaleY(.12)}}
-#reveal p{opacity:0;transition:opacity .9s}
-#reveal p.show{opacity:1}
-#reveal .big{font-size:clamp(34px,9vw,56px);font-weight:700;line-height:1.05}
-#reveal button{opacity:0;transition:opacity 1s}
-#reveal button.show{opacity:1}
-
-/* Lesson */
-#lesson{background:var(--night);flex-direction:column;padding-left:0;padding-right:0;gap:14px}
-#lesson header{padding:0 22px;max-width:720px;margin:0 auto;width:100%}
-#cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 10px;scrollbar-width:none;flex:1}
-#cards::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(86vw,520px);scroll-snap-align:center;background:var(--snow);color:#173229;border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
-.card .k{font-size:13px;font-weight:600;color:#2e7d62}
-.card h3{font-size:clamp(23px,6vw,30px);line-height:1.1;margin:0}
-.card p{font-size:17px}
-.card ul{margin:0;padding-left:20px}
-.card li{margin:4px 0}
-.card .note{background:#ffe9a8;border-radius:12px;padding:10px 12px;font-size:16px}
-.pic{height:110px;display:flex;align-items:center;justify-content:center}
-#nav{display:flex;align-items:center;justify-content:center;gap:16px;padding:0 22px}
-#dots{display:flex;gap:8px}
-#dots i{width:9px;height:9px;border-radius:50%;background:#3d6b5c}
-#dots i.on{background:var(--gold)}
-#next{min-width:170px}
-
-/* Gift */
-#present{background:radial-gradient(120% 70% at 50% 0%,#1d6b52 0%,var(--night) 75%);overflow-y:auto;display:none;flex-direction:column;align-items:center;padding-bottom:calc(env(safe-area-inset-bottom) + 40px)}
-#present.on{display:flex}
-#present .wrap{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
-#box{width:min(50vw,220px);height:auto;margin-top:64px;overflow:visible}
-#box .lid{transition:transform 1s cubic-bezier(.3,1.6,.5,1);transform-origin:100px 70px}
-#box.open .lid{transform:translate(70px,-60px) rotate(28deg)}
-#voucher{width:100%;background:var(--snow);color:#173229;border-radius:20px;padding:26px 22px;position:relative;border:3px solid var(--gold);box-shadow:0 20px 40px rgba(0,0,0,.4);transform:translateY(40px) scale(.9);opacity:0;transition:transform .9s cubic-bezier(.2,1.4,.4,1),opacity .6s}
-#voucher.show{transform:none;opacity:1}
-#voucher:before,#voucher:after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#174a3a;transform:translateY(-50%)}
-#voucher:before{left:-15px}#voucher:after{right:-15px}
-#voucher .k{font-size:14px;font-weight:600;letter-spacing:.06em;color:#b23a2a}
-#voucher h2{color:#14513f;margin:6px 0 8px}
-#voucher .who{font-size:19px}
-#voucher .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:14px;font-size:15px;color:#3b5a50}
-#voucher .meta b{color:#173229}
-.learn{width:100%;text-align:left;background:rgba(255,255,255,.07);border-radius:18px;padding:18px 20px}
-.learn h3{margin:0 0 8px;font-size:20px}
-.learn ul{margin:0;padding:0;list-style:none}
-.learn li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid rgba(255,255,255,.08)}
-.learn li:first-child{border-top:0}
-.learn li svg{flex:none;margin-top:4px}
-.learn li b{display:block}
-.intro{font-size:19px;line-height:1.45}
-.dl{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:100%}
-.dl a{flex:1 1 100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:16px;text-decoration:none;font-weight:600;padding:12px 18px}
-.dl a.a{background:var(--gold);color:#3a2a00}
-.dl a.b{background:rgba(255,255,255,.12);color:var(--snow)}
-.sig{font-size:22px;font-weight:600}
-.fade{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s}
-.fade.show{opacity:1;transform:none}
-/* iPad und größere Bildschirme */
-@media (min-width:700px){
-body{font-size:21px}
-#gift{width:min(38vw,340px)}
-button{min-height:58px;padding:14px 34px}
-#loading{font-size:18px;height:26px}
-#term{font-size:25px;padding-left:22px}
-#dl{width:min(72vw,580px);font-size:19px}
-#dl h4{font-size:19px;padding:16px 20px}
-.row{padding:11px 20px}.row.bad b{font-size:18px}.row i{height:8px}
-.pop{width:380px;font-size:19px}.pop b{font-size:15px;padding:8px 12px}.pop span{padding:13px 15px 15px}
-#ransom{width:min(80vw,600px);padding:30px 28px}
-#ransom h3{font-size:48px}#ransom p{font-size:19px}#count{font-size:104px}.bar{font-size:16px}.bar i{height:13px}
-#skip{font-size:16px;min-height:46px}
-#wink{width:min(30vw,250px)}
-#reveal #r2{font-size:28px!important}
-#lesson header{max-width:1060px}
-#cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;overflow:auto;max-width:1104px;width:100%;margin:0 auto;scroll-snap-type:none}
-.card{padding:26px 28px}.card p{font-size:19px}.card .note{font-size:18px}.card .k{font-size:15px}
-.card .pic{height:90px;justify-content:flex-start}.card .pic svg{width:86px;height:86px}
-#dots{display:none}
-#present .wrap{max-width:780px;gap:28px}
-#box{width:240px}
-#voucher{padding:36px 32px}#voucher .who{font-size:24px}#voucher .meta{font-size:19px}#voucher .k{font-size:17px}
-.intro{font-size:24px}
-.learn{padding:24px 28px}.learn h3{font-size:25px}
-.dl a{flex:1 1 200px;min-height:66px}
-.sig{font-size:27px}
+:root{
+  /* Idee: eine ruhige, schneeweiße Karte in Tannengrün mit einem einzigen Rot.
+     Das einzige laute Stück ist der Gutschein: ein alter rosa Führerschein, mit Schreibmaschine ausgefüllt.
+     Der Schreck dazwischen ist dieselbe Karte, nur umgekippt: dunkel, Maschinenschrift, Zahlen. */
+  --schnee:#f1f4ef;
+  --tanne:#0f3a2c;
+  --rot:#d3321f;
+  --rosa:#f1bdb5;
+  --nacht:#09130f;
+  --tinte:#1f1c2b;
+  --stempel:#2e3d96;
+  --display:"Barlow Condensed","Arial Narrow","Helvetica Neue",sans-serif;
+  --text:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --tipp:"Courier Prime","Courier New",Courier,monospace;
+  --hand:"La Belle Aurore","Bradley Hand","Segoe Script",cursive;
+  --rand:22px;
+  color-scheme:light;
 }
-@media (min-width:700px) and (max-height:900px){.card{padding:20px 24px;gap:8px}.card p,.card li{font-size:17px}.card .note{font-size:16px}.card h3{font-size:25px}.card .pic{display:none}}
-@media (prefers-reduced-motion:reduce){#gift,#pay,#wink .eye{animation:none}#hack.shake{animation:none}#hack.alarm #flash{animation:none;opacity:.25}}
+
+*{box-sizing:border-box}
+html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100%;background:var(--schnee);color:var(--tanne);font:400 19px/1.45 var(--text);overflow-x:hidden;-webkit-tap-highlight-color:transparent;transition:background-color 1.3s ease,color 1.3s ease}
+body[data-akt="sog"]{background:var(--nacht);color:#e3ebe5}
+body:not([data-akt="geschenk"]){height:100%;overflow:hidden}
+[hidden]{display:none!important}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}
+h1,h2{font-family:var(--display);font-weight:700;line-height:.95;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rot);outline-offset:3px}
+.klein{font:600 14px/1.2 var(--display);letter-spacing:.14em;text-transform:uppercase}
+.leise{background:none;border:0;padding:10px 0;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:3px;opacity:.75;text-align:left}
+
+/* ───────── Start: die Karte ───────── */
+#start{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden auto;
+  padding:calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + var(--rand)) calc(env(safe-area-inset-bottom) + 68px) calc(env(safe-area-inset-left) + var(--rand))}
+.marke{position:absolute;top:calc(env(safe-area-inset-top) + 24px);left:calc(env(safe-area-inset-left) + var(--rand))}
+.luft{flex:1 0 194px}
+#titel{font-size:clamp(40px,min(14.4vw,8.5vh),66px);letter-spacing:-.005em}
+#titel .z{display:block;white-space:nowrap}
+#titel .c.x{font-family:var(--mono);font-weight:400;font-size:.72em;color:var(--rot)}
+.lead{margin-top:16px;max-width:22em;font-size:20px}
+.abholen{margin-top:22px}
+.knopf{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:62px;padding:0 20px 0 22px;border:0;border-radius:5px;background:var(--rot);color:#fff;font:600 21px/1.1 var(--text);text-align:left;overflow:hidden}
+.knopf:active{filter:brightness(.92)}
+.knopf svg{position:relative;flex:none}
+.knopf .kf{position:absolute;inset:0;background:rgba(40,0,0,.26);transform:scaleX(0);transform-origin:0 50%}
+.knopf.laedt .kf{transform:scaleX(1);transition:transform 1.65s cubic-bezier(.35,.1,.25,1)}
+.knopf .kt{position:relative}
+.knopf:disabled{cursor:default}
+.datei{margin-top:10px;font:400 13.5px/1.3 var(--mono);opacity:.72}
+.abholen .leise{display:block;margin-top:2px;padding:8px 0}
+.wald{position:absolute;left:0;right:0;bottom:0;height:46px;pointer-events:none;background:repeat-x 50% 100%/auto 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='64'%3E%3Cg fill='%230f3a2c'%3E%3Cg opacity='.2'%3E%3Cpath d='M8 64 31 12l23 52zM84 64l20-60 20 60zM150 64l26-44 26 44zM204 64l17-54 17 54z'/%3E%3C/g%3E%3Cpath d='M40 64l17-40 17 40zM112 64l22-50 22 50zM186 64l15-34 15 34zM0 64l12-28 12 28z'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* Geschenkanhänger */
+.anhaenger{position:absolute;top:0;right:calc(env(safe-area-inset-right) + 30px);width:136px;transform-origin:50% 0;animation:pendel 6.5s ease-in-out infinite;filter:drop-shadow(0 10px 10px rgba(15,58,44,.2))}
+.schnur{display:block;position:relative;z-index:1;width:2px;height:calc(env(safe-area-inset-top) + 46px);margin:0 auto -17px;background:var(--rot)}
+.etikett{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:36px 10px 16px;background:var(--rosa);color:var(--tinte);clip-path:polygon(27% 0,73% 0,100% 16%,100% 100%,0 100%,0 16%);text-align:center}
+.etikett::before{content:"";position:absolute;top:10px;left:50%;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--schnee);box-shadow:0 0 0 3px rgba(31,28,43,.16)}
+.etikett .fz{font:600 11px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;opacity:.65;margin-top:6px}
+.etikett .tp{font:400 17px/1.12 var(--tipp)}
+.etikett .hs{font:400 27px/1 var(--hand);color:var(--stempel);margin-top:2px}
+@keyframes pendel{0%,100%{transform:rotate(2.4deg)}50%{transform:rotate(-2.4deg)}}
+@keyframes fall{to{transform:translateY(115vh) rotate(38deg)}}
+
+/* Die Karte kippt */
+#start.infiziert{pointer-events:none}
+#start.infiziert .anhaenger{animation:fall 1s cubic-bezier(.55,0,.9,.45) .15s forwards}
+#start.infiziert .schnur{opacity:0;transition:opacity .1s .15s}
+#start.infiziert .marke{opacity:0;transition:opacity .2s}
+#start.infiziert .lead,#start.infiziert .abholen,#start.infiziert .wald{opacity:0;transition:opacity .9s .5s}
+#start.infiziert #titel{opacity:0;transition:opacity .7s 1.5s}
+
+/* ───────── Der Schreck ───────── */
+#sog{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;font-family:var(--mono);
+  padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + var(--rand)) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + var(--rand))}
+.kopf{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:46px;transition:opacity .6s}
+#status{font-size:12.5px;line-height:1.4;transition:opacity .6s}
+#status span{display:block;opacity:.6}
+#status b{display:block;font-weight:500;font-size:15px;color:#ff6b58;font-variant-numeric:tabular-nums}
+#skip{flex:none;min-height:42px;padding:0 15px;border:1px solid currentColor;border-radius:5px;background:none;font:500 15px/1 var(--text);opacity:.8}
+.werte{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;margin-top:22px;opacity:0;transition:opacity .7s}
+#sog.laeuft .werte{opacity:1}
+.zl{display:block;font:600 13.5px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.zn{display:block;margin-top:5px;font-weight:300;font-size:clamp(30px,9.6vw,42px);line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.zv{display:block;font-size:11.5px;opacity:.5}
+.z i{display:block;height:2px;margin-top:9px;background:rgba(227,235,229,.16)}
+.z i u{display:block;height:100%;background:#ff6b58;transform:scaleX(0);transform-origin:0 50%}
+#log{flex:1;min-height:0;margin-top:20px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;font-size:12.5px;line-height:1.6;transition:opacity .6s;
+  -webkit-mask-image:linear-gradient(transparent,#000 42%);mask-image:linear-gradient(transparent,#000 42%)}
+#log div{display:flex;justify-content:space-between;gap:14px;white-space:nowrap;opacity:.58}
+#log div.c{opacity:1}
+#log span{overflow:hidden;text-overflow:ellipsis}
+#log em{flex:none;font-style:normal;opacity:.65}
+#sog.still .werte,#sog.still #log,#sog.still #status{opacity:0}
+
+/* Schluss und Auflösung: dieselbe Fläche, erst dunkel, dann hell */
+#schluss{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 70px) calc(env(safe-area-inset-right) + var(--rand)) calc(env(safe-area-inset-bottom) + 30px) calc(env(safe-area-inset-left) + var(--rand))}
+#sog.ende #schluss{display:flex}
+.slot{position:relative;height:140px}
+#s1{position:absolute;left:0;bottom:14px;font-size:clamp(16px,5.2vw,22px);transition:opacity .5s}
+#s2{font-family:var(--mono);word-spacing:-.28em;font-size:clamp(32px,10vw,46px);font-weight:500;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
+.tippt::after{content:"";display:inline-block;width:.56em;height:1.02em;margin-left:.1em;background:currentColor;vertical-align:-.16em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#zw{display:inline-block;width:.94em;height:1em;vertical-align:-.14em;overflow:visible;transform-origin:50% 50%;will-change:transform}
+#zw .t1,#zw .t2{opacity:0}
+#zw.a .t1,#zw.b .t2{opacity:1}
+#zw path.kl,.gesicht path{fill:none;stroke:currentColor;stroke-linecap:round}
+#zw path.kl{stroke-width:4.6}
+.gesicht circle,.gesicht .komma{fill:currentColor;stroke:none}
+.gesicht .hk{fill:none;stroke:currentColor;stroke-width:3.4;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .9s ease .05s}
+.gesicht .mund{stroke-width:4.6}
+.gesicht .zu{stroke-width:3.6;opacity:0}
+.gesicht .auf{opacity:0}
+#gesicht{position:absolute;left:-4px;bottom:20px;width:112px;height:112px;opacity:0}
+#gesicht.da{opacity:1}
+#gesicht.da .hk{stroke-dashoffset:0}
+#gesicht.lebt .komma{opacity:0;transition:opacity .25s}
+#gesicht.lebt .zu{animation:zu 3.8s infinite}
+#gesicht.lebt .auf{animation:auf 3.8s infinite}
+@keyframes zu{0%,24%{opacity:1}25%,100%{opacity:0}}
+@keyframes auf{0%,24%{opacity:0}25%,100%{opacity:1}}
+.entwarnung{font-family:var(--text);display:flex;flex-direction:column;gap:14px;margin-top:22px;max-width:25em}
+.entwarnung p:first-child{font-size:23px;line-height:1.3;font-weight:500}
+.entwarnung>*{opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s}
+#sog.text .entwarnung>*{opacity:1;transform:none}
+#sog.text .entwarnung>:nth-child(2){transition-delay:.7s}
+#sog.text .entwarnung>:nth-child(3){transition-delay:1.5s}
+#weiter{margin-top:10px}
+#sog.hell .kopf{opacity:0;pointer-events:none}
+#sog.hell #s1{opacity:0}
+
+/* ───────── Das Geschenk ───────── */
+#geschenk{max-width:1060px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) calc(env(safe-area-inset-right) + var(--rand)) 0 calc(env(safe-area-inset-left) + var(--rand))}
+.leiste{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:2px solid currentColor}
+.auftakt h1{margin-top:30px;font-size:clamp(46px,13.6vw,96px)}
+.auftakt p{margin-top:18px;max-width:31em;font-size:20px}
+
+/* Der rosa Schein */
+.schein{margin:38px -8px 0;color:var(--tinte);filter:drop-shadow(0 24px 22px rgba(15,58,44,.2)) drop-shadow(0 2px 2px rgba(15,58,44,.16))}
+.blatt{position:relative;padding:26px 22px 30px;transform-origin:50% 0;transition:transform .85s cubic-bezier(.2,.75,.2,1),opacity .3s;
+  background:var(--rosa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cpath fill='none' stroke='%23e09d94' stroke-width='.7' d='M0 14C7 2 21 2 28 14S49 26 56 14M0 14C7 26 21 26 28 14S49 2 56 14M0 0C7 12 21 12 28 0S49-12 56 0M0 28C7 16 21 16 28 28S49 40 56 28'/%3E%3C/svg%3E")}
+.b1{border-radius:4px 4px 0 0}
+.b3{border-radius:0 0 4px 4px}
+.blatt+.blatt{border-top:1px solid rgba(125,52,43,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 16px 14px -16px rgba(125,52,43,.4)}
+.b2{transition-delay:.5s}
+.b3{transition-delay:1.15s}
+.schein.gefaltet .b2,.schein.gefaltet .b3{transform:perspective(1100px) rotateX(-92deg);opacity:0;transition:none}
+.b1-kopf{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.oval{display:grid;place-items:center;width:58px;height:38px;border:2px solid currentColor;border-radius:50%;font:700 19px/1 var(--display);letter-spacing:.04em;text-transform:uppercase}
+.nr{font:400 15px/1 var(--tipp);color:#b3261a;letter-spacing:.02em}
+.b1 .klein{margin-top:22px;opacity:.8}
+.schein-titel{margin-top:6px;font-size:clamp(46px,13.4vw,58px);line-height:.9;text-transform:uppercase;letter-spacing:.005em}
+.sprachen{margin-top:12px;font:600 11px/1.45 var(--display);letter-spacing:.12em;text-transform:uppercase;opacity:.62}
+.bild{display:flex;align-items:flex-end;margin-top:22px}
+.foto{position:relative;flex:none;width:108px;height:134px;display:grid;place-items:center;background:#f8ece6;border:1px solid rgba(31,28,43,.55);transform:rotate(-1.6deg)}
+.foto svg{width:86px;height:86px}
+.foto .hk{stroke-dashoffset:0}
+.foto .zu{opacity:1}
+.oese{position:absolute;left:6px;top:6px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle,#f1bdb5 0 28%,#8e8a86 30% 58%,#d9d5cf 60%);box-shadow:0 0 0 .5px rgba(0,0,0,.35)}
+.oese.u{left:auto;top:auto;right:6px;bottom:6px}
+.stempel{flex:none;width:136px;height:136px;margin:0 0 -16px -30px;color:var(--stempel);transform:rotate(-13deg);mix-blend-mode:multiply;opacity:.86}
+.stempel text{font:700 19px var(--display);letter-spacing:2.6px;fill:currentColor}
+.felder{display:grid;grid-template-columns:1fr 1fr;gap:15px 18px}
+.felder>div{grid-column:1/-1}
+.felder>.halb{grid-column:auto}
+.felder dt{font:600 12.5px/1.2 var(--display);letter-spacing:.13em;text-transform:uppercase;opacity:.75}
+.felder dd{margin-top:3px;padding:2px 0 5px;border-bottom:1px dotted rgba(31,28,43,.55);font:400 19px/1.25 var(--tipp)}
+.felder .sig{position:relative;height:50px;font:400 44px/1 var(--hand);color:var(--stempel)}
+.felder .sig span{position:absolute;left:10px;bottom:-6px;transform:rotate(-4deg);transform-origin:0 100%;white-space:nowrap}
+.b3 .klein{opacity:.75;font-size:12.5px}
+.stunden{list-style:none;margin-top:6px}
+.stunden li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid rgba(31,28,43,.32)}
+.stunden .kl{display:grid;place-items:center;width:34px;height:34px;border:1.5px solid currentColor;font:700 21px/1 var(--display)}
+.stunden b{display:block;font:400 18.5px/1.22 var(--tipp)}
+.nw{white-space:nowrap}
+.stunden li>div>span{display:block;margin-top:4px;font-size:15.5px;line-height:1.35;opacity:.85}
+.bemerkung{margin-top:18px}
+.bemerkung p+p{margin-top:4px;font:400 18.5px/1.3 var(--tipp)}
+
+/* Erste Fahrstunde */
+.lektion{margin-top:64px}
+.lektion h2,.mitnehmen h2{font-size:clamp(36px,10vw,60px)}
+.saetze{display:grid;gap:0;margin-top:22px}
+.saetze>div{padding:18px 0;border-top:1px solid rgba(15,58,44,.25)}
+.saetze h3{font:600 21px/1.25 var(--text)}
+.saetze p{margin-top:6px;font-size:18px;max-width:32em}
+.protokoll{margin:14px calc(-1 * var(--rand)) 0;padding:28px var(--rand) 30px;background:var(--nacht);color:#e3ebe5;font-family:var(--mono)}
+.protokoll .klein{opacity:.65}
+.protokoll dl{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:7px 20px;font-size:15px;line-height:1.4}
+.protokoll dt{opacity:.55}
+.protokoll>p:last-child{margin-top:18px;font:400 18px/1.4 var(--text)}
+
+/* Zum Mitnehmen */
+.mitnehmen{margin-top:60px}
+.pdfs{list-style:none;margin-top:20px;border-top:2px solid currentColor}
+.pdfs a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px;padding:14px 0;border-bottom:1px solid rgba(15,58,44,.25);text-decoration:none}
+.pdfs b{display:block;font:700 30px/1 var(--display)}
+.pdfs small{display:block;margin-top:5px;font-size:16px;line-height:1.3;opacity:.8}
+.pdfs em{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;border-radius:5px;background:var(--rot);color:#fff;font:600 15px/1 var(--display);letter-spacing:.12em;font-style:normal}
+.notiz{margin-top:14px;font-size:16px;opacity:.75}
+.gruss{position:relative;margin:56px calc(-1 * var(--rand)) 0;padding:0 var(--rand) calc(env(safe-area-inset-bottom) + 86px)}
+.gruss p:first-child{font:700 34px/1 var(--display)}
+.gruss .hand{margin-top:8px;font:400 46px/1.1 var(--hand);color:var(--stempel)}
+.gruss .leise{margin-top:20px}
+
+/* ───────── iPad und größer ───────── */
+@media (min-width:700px){
+  :root{--rand:56px}
+  body{font-size:21px}
+  .klein{font-size:16px}
+  #start{padding-top:calc(env(safe-area-inset-top) + 44px);padding-bottom:calc(env(safe-area-inset-bottom) + 132px)}
+  .marke{top:calc(env(safe-area-inset-top) + 48px)}
+  .luft{flex-basis:256px}
+  #titel{font-size:clamp(88px,min(12.4vw,13.6vh),148px);line-height:.9}
+  .lead{margin-top:26px;font-size:26px;max-width:21em}
+  .abholen{margin-top:34px}
+  .knopf{width:auto;min-width:380px;display:inline-flex;min-height:74px;font-size:25px;padding:0 26px 0 30px}
+  .datei{font-size:16px;margin-top:14px}
+  .leise{font-size:19px}
+  .wald{height:92px}
+  .anhaenger{right:calc(env(safe-area-inset-right) + 9vw);width:206px}
+  .schnur{height:calc(env(safe-area-inset-top) + 80px);width:3px;margin-bottom:-24px}
+  .etikett{padding:52px 16px 26px;gap:4px}
+  .etikett::before{top:15px;width:18px;height:18px;margin-left:-9px}
+  .etikett .fz{font-size:15px}
+  .etikett .tp{font-size:26px}
+  .etikett .hs{font-size:42px}
+
+  #sog{display:grid;grid-template:auto 1fr/minmax(300px,36%) 1fr;column-gap:56px;padding-top:calc(env(safe-area-inset-top) + 30px);padding-bottom:calc(env(safe-area-inset-bottom) + 30px)}
+  .kopf{grid-column:1/-1}
+  #status{font-size:15px}#status b{font-size:19px}
+  #skip{min-height:48px;font-size:18px;padding:0 20px}
+  .werte{grid-template-columns:1fr;align-content:start;gap:40px;margin-top:44px}
+  .zl{font-size:16px}.zn{font-size:76px}.zv{font-size:14px}
+  #log{margin-top:40px;font-size:16px}
+  #schluss{padding-left:max(var(--rand),calc(50% - 330px));padding-right:var(--rand)}
+  .slot{height:196px}
+  #gesicht{width:150px;height:150px;left:-6px;bottom:28px}
+  #s1{font-size:26px}
+  #s2{font-size:68px}
+  .entwarnung{margin-top:30px;gap:18px}
+  .entwarnung p:first-child{font-size:29px}
+
+  #geschenk{padding-top:calc(env(safe-area-inset-top) + 34px)}
+  .auftakt h1{margin-top:48px;font-size:clamp(84px,11vw,120px)}
+  .auftakt p{font-size:24px;margin-top:26px}
+  .schein{margin:56px 0 0;display:grid;grid-template-columns:1fr 1fr}
+  .blatt{padding:38px 36px 40px}
+  .b1{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:end;border-radius:5px 5px 0 0}
+  .b1-kopf,.b1 .klein,.schein-titel,.sprachen{grid-column:1}
+  .b1 .klein{font-size:15px}
+  .schein-titel{font-size:clamp(58px,8.2vw,96px)}
+  .b1>*{min-width:0}
+  .sprachen{font-size:13px;max-width:44em}
+  .bild{grid-column:2;grid-row:1/5;margin:0}
+  .foto{width:124px;height:156px}.foto svg{width:98px;height:98px}
+  .stempel{width:156px;height:156px;margin:0 0 -18px -46px}
+  .b2{border-radius:0 0 0 5px}
+  .b3{border-radius:0 0 5px 0;border-left:1px solid rgba(125,52,43,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 16px 14px -16px rgba(125,52,43,.4),inset 16px 0 14px -16px rgba(125,52,43,.3)}
+  .b3{transition-delay:.72s}
+  .felder{gap:19px 22px}
+  .felder dt{font-size:14px}.felder dd{font-size:22px}
+  .felder .sig{height:62px;font-size:54px}
+  .b3 .klein{font-size:14px}
+  .stunden b{font-size:21px}
+  .stunden li>div>span{font-size:17px}
+  .bemerkung p+p{font-size:21px}
+
+  .lektion{margin-top:96px}
+  .saetze{grid-template-columns:repeat(3,1fr);gap:36px;margin-top:30px}
+  .saetze>div{border-top:2px solid currentColor;padding:18px 0 0}
+  .saetze h3{font-size:24px}
+  .saetze p{font-size:19px}
+  .protokoll{margin-top:44px;padding:40px var(--rand) 42px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start}
+  .protokoll .klein{grid-column:1/-1}
+  .protokoll dl{font-size:17px;margin-top:20px}
+  .protokoll>p:last-child{font-size:22px;margin-top:20px}
+  .mitnehmen{margin-top:88px}
+  .pdfs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;border-top:0}
+  .pdfs a{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:190px;padding:18px 0 20px;border-top:2px solid currentColor}
+  .pdfs b{font-size:40px}.pdfs small{font-size:18px}
+  .notiz{font-size:18px}
+  .gruss{margin-top:80px;padding-bottom:calc(env(safe-area-inset-bottom) + 136px)}
+  .gruss p:first-child{font-size:46px}.gruss .hand{font-size:64px}
+}
+/* Querformat am iPad: Zahlen und Protokoll nebeneinander bleibt, Karte wird kompakter */
+@media (min-width:700px) and (orientation:landscape){
+  #titel{font-size:clamp(72px,min(9vw,13.6vh),116px)}
+  .luft{flex-basis:68px}
+  .lead{margin-top:20px}
+  .abholen{margin-top:26px}
+  #start{padding-bottom:calc(env(safe-area-inset-bottom) + 92px)}
+  .wald{height:62px}
+  .werte{gap:20px;margin-top:26px}.zn{font-size:52px}
+}
+/* Kleine Handys */
+@media (max-width:699px) and (max-height:640px){
+  .luft{flex-basis:150px}
+  .anhaenger{width:108px}
+  .schnur{height:calc(env(safe-area-inset-top) + 24px)}
+  .etikett{padding:31px 8px 11px;gap:1px}
+  .etikett .fz{margin-top:4px}
+  .etikett .tp{font-size:14.5px}.etikett .hs{font-size:22px}
+  .lead{font-size:17.5px;margin-top:10px}
+  .abholen{margin-top:14px}
+  .knopf{min-height:56px}
+  #start{padding-bottom:calc(env(safe-area-inset-bottom) + 48px)}
+  .wald{height:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  .anhaenger{animation:none}
+  #start.infiziert .anhaenger{animation:none;opacity:0;transition:opacity .6s}
+  .blatt{transition:none}
+  .tippt::after{animation:none}
+  #gesicht.lebt .zu{animation:none;opacity:1}
+  #gesicht.lebt .auf{animation:none}
+}
 </style>
 </head>
-<body>
-<canvas id="fx"></canvas>
+<body data-akt="start">
 
-<section id="start" class="scene center on">
-  <p class="muted">Frohe Weihnachten!</p>
-  <h1>Ein Geschenk für Mama und Papa</h1>
-  <svg id="gift" viewBox="0 0 200 200" role="button" aria-label="Geschenk öffnen" tabindex="0">
-    <rect x="30" y="80" width="140" height="105" rx="8" fill="#d7263d"/>
-    <rect x="22" y="58" width="156" height="32" rx="6" fill="#e8394f"/>
-    <rect x="90" y="58" width="20" height="127" fill="#f6c453"/>
-    <path d="M100 58c-22-30-52-24-46-6 4 12 28 9 46 6zM100 58c22-30 52-24 46-6-4 12-28 9-46 6z" fill="none" stroke="#f6c453" stroke-width="9" stroke-linejoin="round"/>
-    <circle cx="100" cy="58" r="9" fill="#f6c453"/>
-  </svg>
-  <p id="loading">Euer Gutschein liegt zum Abholen bereit.</p>
-  <button id="go" class="btn-gold">Hier ist euer Gutschein</button>
-  <button id="jump" class="btn-ghost" hidden>Schon gesehen? Direkt zum Geschenk</button>
-</section>
-
-<section id="hack" class="scene" aria-live="off">
-  <div id="flash"></div>
-  <div id="term"></div>
-  <div id="scan"></div>
-  <div id="dl"><h4 id="dlh">Download</h4><div id="rows"></div></div>
-  <div id="pops"></div>
-  <div id="ransom">
-    <h3>GERÄT GESPERRT</h3>
-    <p>Alle Fotos, Kontakte und Passwörter wurden verschlüsselt. Zahlen Sie <b>0,25 Bitcoin</b>, sonst wird alles unwiderruflich gelöscht.</p>
-    <div id="count">00:10</div>
-    <div class="bar">Fotos werden hochgeladen <span id="p1">0 %</span><i><u id="b1"></u></i></div>
-    <div class="bar">Kontakte werden kopiert <span id="p2">0 %</span><i><u id="b2"></u></i></div>
-    <div class="bar">Passwörter werden ausgelesen <span id="p3">0 %</span><i><u id="b3"></u></i></div>
-    <button id="pay">JETZT BEZAHLEN</button>
+<!-- 1. Die Karte -->
+<main id="start">
+  <div class="anhaenger" aria-hidden="true">
+    <i class="schnur"></i>
+    <div class="etikett"><span class="fz">Für</span><span class="tp">Mama<br>und Papa</span><span class="fz">von</span><span class="hs">Philipp</span></div>
   </div>
-  <button id="skip">Abkürzen</button>
-</section>
-
-<section id="reveal" class="scene center">
-  <svg id="wink" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#f6c453"/><circle cx="60" cy="60" r="54" fill="none" stroke="#b8892a" stroke-width="4"/><circle cx="42" cy="50" r="7" fill="#3a2a00"/><ellipse class="eye" cx="78" cy="50" rx="7" ry="7" fill="#3a2a00"/><path d="M34 70c8 20 44 20 52 0" fill="none" stroke="#3a2a00" stroke-width="6" stroke-linecap="round"/></svg>
-  <p class="big" id="r1">Nur Spaß!</p>
-  <p id="r2" style="font-size:22px">Nichts ist passiert.<br>Euer <span id="dev">Handy</span> ist völlig in Ordnung.</p>
-  <p id="r3" class="muted">Aber genau so fängt echter Betrug an:<br>ein Code, ein Knopf, ein Download.</p>
-  <button id="toLesson" class="btn-gold">Was war das gerade?</button>
-</section>
-
-<section id="lesson" class="scene">
-  <header>
-    <p class="muted" style="font-size:15px">Erste Unterrichtsstunde</p>
-    <h2>Was ihr gerade erlebt habt</h2>
-  </header>
-  <div id="cards">
-    <article class="card">
-      <div class="pic"><svg width="110" height="110" viewBox="0 0 110 110"><rect x="5" y="5" width="100" height="100" rx="12" fill="#173229"/><g fill="#fbf8f1"><rect x="16" y="16" width="26" height="26" rx="3"/><rect x="68" y="16" width="26" height="26" rx="3"/><rect x="16" y="68" width="26" height="26" rx="3"/><rect x="52" y="52" width="10" height="10"/><rect x="68" y="68" width="10" height="10"/><rect x="84" y="84" width="10" height="10"/><rect x="52" y="76" width="10" height="10"/><rect x="76" y="52" width="10" height="10"/></g><g fill="#173229"><rect x="22" y="22" width="14" height="14"/><rect x="74" y="22" width="14" height="14"/><rect x="22" y="74" width="14" height="14"/></g></svg></div>
-      <span class="k">Karte 1 von 4</span>
-      <h3>Ein QR-Code ist nur ein versteckter Link</h3>
-      <p>Von außen sieht man nicht, wohin er führt. Er kann zu einer netten Seite gehen oder zu einer Betrugsseite.</p>
-      <p class="note">Die Kamera zeigt die Adresse kurz an, bevor man tippt. <b>Erst lesen, dann tippen.</b> Kennt ihr die Adresse nicht, lieber nicht öffnen.</p>
-    </article>
-    <article class="card">
-      <span class="k">Karte 2 von 4</span>
-      <h3>Die Seite hat euch angelogen</h3>
-      <p>Es wurde nichts heruntergeladen, die Dateien waren nur gemalt. Eine Webseite kann nicht einfach eure Fotos stehlen oder Daten löschen. Betrüger wollen nur eins: <b>Panik</b>. Wer Angst hat, zahlt, ruft an oder installiert etwas.</p>
-      <p>Das hier wusste die Seite wirklich über euer Gerät, ohne zu fragen:</p>
-      <ul id="facts"></ul>
-      <p>Mehr nicht. Genau solche harmlosen Angaben lassen eine Fälschung aber echt wirken.</p>
-    </article>
-    <article class="card">
-      <span class="k">Karte 3 von 4</span>
-      <h3>Nie zahlen, nie anrufen, einfach schließen</h3>
-      <p id="paid" class="note" hidden>Übrigens: Ihr habt sogar auf „Jetzt bezahlen“ getippt. Genau darauf hoffen Betrüger.</p>
-      <ul>
-        <li>Seite oder Tab schließen, notfalls das Handy sperren.</li>
-        <li>Keine Nummer anrufen, die auf dem Bildschirm steht.</li>
-        <li>Nichts herunterladen, nichts installieren, nichts bezahlen, keine Daten eintippen.</li>
-        <li>Im Zweifel: kurz Philipp fragen.</li>
-      </ul>
-    </article>
-    <article class="card">
-      <span class="k">Karte 4 von 4</span>
-      <h3>Wo QR-Codes gern als Falle dienen</h3>
-      <ul>
-        <li>Aufkleber auf Parkautomaten und Ladesäulen</li>
-        <li>Briefe, die angeblich von Bank oder Paketdienst kommen</li>
-        <li>Zettel an Laternen und in Restaurants, die „Gewinne“ versprechen</li>
-      </ul>
-      <p class="note">Besser: die echte App oder Webseite selbst öffnen, statt einem Code zu folgen.</p>
-    </article>
+  <p class="marke klein">Heiligabend 2026</p>
+  <div class="luft"></div>
+  <h1 id="titel" aria-label="Euer Geschenk passt nicht unter den Baum."><span class="z">Euer Geschenk</span><span class="z">passt nicht</span><span class="z">unter den Baum.</span></h1>
+  <p class="lead">Deshalb liegt es hier für euch bereit. Einmal tippen, und ihr habt euren Gutschein.</p>
+  <div class="abholen">
+    <button id="los" class="knopf" type="button"><span class="kf"></span><span class="kt" id="kt">Gutschein öffnen</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5.5-5.5L12 15l5.5-5.5M4.5 20.5h15"/></svg></button>
+    <p class="datei" id="datei">Gutschein.pdf · 1 Seite · 181 KB</p>
+    <button id="sprung" class="leise" type="button" hidden>Schon gesehen? Direkt zum Geschenk</button>
   </div>
-  <div id="nav"><div id="dots"><i class="on"></i><i></i><i></i><i></i></div><button id="next" class="btn-gold">Weiter</button></div>
-</section>
+  <div class="wald" aria-hidden="true"></div>
+</main>
 
-<section id="present" class="scene">
-  <div class="wrap">
-    <svg id="box" viewBox="0 0 200 200" aria-hidden="true">
-      <rect x="34" y="88" width="132" height="100" rx="8" fill="#d7263d"/>
-      <rect x="90" y="88" width="20" height="100" fill="#f6c453"/>
-      <g class="lid"><rect x="26" y="66" width="148" height="28" rx="6" fill="#e8394f"/><rect x="90" y="66" width="20" height="28" fill="#f6c453"/><path d="M100 66c-22-30-52-24-46-6 4 12 28 9 46 6zM100 66c22-30 52-24 46-6-4 12-28 9-46 6z" fill="none" stroke="#f6c453" stroke-width="9" stroke-linejoin="round"/></g>
-    </svg>
-    <div id="voucher">
-      <div class="k">GUTSCHEIN</div>
-      <h2>Internet-Führerschein</h2>
-      <p class="who">für <b>Mama und Papa</b><br>bei eurem Fahrlehrer Philipp</p>
-      <div class="meta"><span><b>4 Termine</b> à 90 Minuten</span><span>einlösbar bis <b>30.06.2027</b></span></div>
+<!-- 2. Der Schreck und seine Auflösung -->
+<section id="sog" hidden aria-label="Gespielter Datenabfluss">
+  <div class="kopf">
+    <p id="status"><span>Gutschein.pdf · geladen</span><b id="mehr">+ 1 weitere Datei</b></p>
+    <button id="skip" type="button">Abkürzen</button>
+  </div>
+  <div class="werte" aria-hidden="true">
+    <div class="z"><span class="zl">Fotos</span><span class="zn" id="z0">0</span><span class="zv">von 4.812</span><i><u></u></i></div>
+    <div class="z"><span class="zl">Kontakte</span><span class="zn" id="z1">0</span><span class="zv">von 214</span><i><u></u></i></div>
+    <div class="z"><span class="zl">Nachrichten</span><span class="zn" id="z2">0</span><span class="zv">von 12.406</span><i><u></u></i></div>
+    <div class="z"><span class="zl">Passwörter</span><span class="zn" id="z3">0</span><span class="zv">von 37</span><i><u></u></i></div>
+  </div>
+  <div id="log" aria-hidden="true"></div>
+
+  <div id="schluss">
+    <div class="slot">
+      <p id="s1"></p>
+      <svg id="gesicht" class="gesicht" viewBox="-10 -12 80 80" aria-hidden="true">
+        <circle class="hk" cx="30" cy="28" r="37" pathLength="100" transform="rotate(-90 30 28)"/>
+        <circle cx="40" cy="16" r="4.6"/>
+        <path class="komma" transform="rotate(90 30 32)" d="M14 37.4a4.6 4.6 0 0 1 4.6 4.6c0 5-2.6 9.2-7.4 12l-1.3-1.9c2.6-1.8 4-3.7 4.3-5.5A4.6 4.6 0 1 1 14 37.4z"/>
+        <circle class="auf" cx="20" cy="16" r="4.6"/>
+        <path class="zu" d="M14.5 17.8Q20 11.6 25.5 17.8"/>
+        <path class="mund" d="M55 36Q30 52 5 36"/>
+      </svg>
     </div>
-    <p class="intro fade">Euer Geschenk ist <b>Zeit mit mir</b>: Ich komme viermal zu euch, und wir machen Handy, iPad und Passwörter gemeinsam sicher. In Ruhe, mit Kaffee und Kuchen. In jeder Stunde bleibt Zeit für eure Fragen.</p>
-    <div class="learn fade">
-      <h3>Die vier Fahrstunden</h3>
-      <ul id="learn"></ul>
+    <h2 id="s2" aria-label="Nur Spaß"><span id="s2t"></span><svg id="zw" viewBox="0 0 60 64" aria-hidden="true"><g id="zwg" fill="currentColor"><g class="t1"><circle cx="14" cy="22" r="4.6"/><path d="M14 37.4a4.6 4.6 0 0 1 4.6 4.6c0 5-2.6 9.2-7.4 12l-1.3-1.9c2.6-1.8 4-3.7 4.3-5.5A4.6 4.6 0 1 1 14 37.4z"/></g><path class="kl t2" d="M34 7Q50 32 34 57"/></g></svg></h2>
+    <div class="entwarnung">
+      <p>Es ist nichts passiert. Euer <span class="geraet">Handy</span> ist völlig in Ordnung.</p>
+      <p>Die Seite hat nichts geladen und nichts kopiert. Sie hat nur so getan. Genau so fangen echte Betrugsversuche an: ein Code, ein Knopf, ein Download.</p>
+      <button id="weiter" class="knopf" type="button"><span class="kt">Zum echten Geschenk</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
     </div>
-    <div class="dl fade">
-      <a class="a" href="gutschein.pdf" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Gutschein (PDF)</a>
-      <a class="b" href="lehrplan.pdf" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Lehrplan (PDF)</a>
-      <a class="b" href="bedingungen.pdf" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Bedingungen (PDF)</a>
-    </div>
-    <p class="sig fade">Frohe Weihnachten!<br>Euer Philipp</p>
-    <button id="again" class="btn-ghost fade">Nochmal von vorn</button>
   </div>
 </section>
+
+<!-- 3. Das Geschenk -->
+<div id="geschenk" hidden>
+  <header class="leiste klein"><span>Euer Geschenk</span><span>Weihnachten 2026</span></header>
+
+  <section class="auftakt">
+    <h1>Ein Internet-Führerschein. Mit mir als Fahrlehrer.</h1>
+    <p>Euer Geschenk ist Zeit mit mir: Ich komme viermal zu euch, und wir machen Handy, iPad und Passwörter gemeinsam sicher. In Ruhe, mit Kaffee und Kuchen. In jeder Stunde bleibt Zeit für eure Fragen.</p>
+  </section>
+
+  <article class="schein" id="schein" aria-label="Gutschein für den Internet-Führerschein">
+    <section class="blatt b1">
+      <div class="b1-kopf"><span class="oval" aria-hidden="true">www</span><span class="nr">Nr. XMAS-2026-0001</span></div>
+      <p class="klein">Gutschein · Modell Weihnachten 2026</p>
+      <h2 class="schein-titel">Internet-<br>Führerschein</h2>
+      <p class="sprachen" aria-hidden="true">Permis d’internet · Internet licence · Patente di internet · Internetrijbewijs · Permiso de internet · Internetkørekort</p>
+      <div class="bild" aria-hidden="true">
+        <div class="foto">
+          <i class="oese"></i>
+          <svg class="gesicht" viewBox="-10 -12 80 80"><circle class="hk" cx="30" cy="28" r="37" pathLength="100"/><circle cx="40" cy="16" r="4.6"/><path class="zu" d="M14.5 17.8Q20 11.6 25.5 17.8"/><path class="mund" d="M55 36Q30 52 5 36"/></svg>
+          <i class="oese u"></i>
+        </div>
+        <svg class="stempel" viewBox="0 0 200 200">
+          <defs>
+            <path id="rund" d="M100 100m-73 0a73 73 0 1 1 146 0a73 73 0 1 1-146 0"/>
+            <filter id="stempelfarbe" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7" result="w"/>
+              <feDisplacementMap in="SourceGraphic" in2="w" scale="2.4" result="d"/>
+              <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="11" result="k"/>
+              <feColorMatrix in="k" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.52" result="m"/>
+              <feComposite in="d" in2="m" operator="in"/>
+            </filter>
+          </defs>
+          <g filter="url(#stempelfarbe)">
+            <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="4.5"/>
+            <circle cx="100" cy="100" r="59" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <text><textPath href="#rund">FAHRSCHULE PHILIPP ✶ INTERNET UND SICHERHEIT ✶</textPath></text>
+            <path fill="currentColor" d="M100 58l20 32h-10l18 30h-22v16H94v-16H72l18-30H80z"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="blatt b2">
+      <dl class="felder">
+        <div><dt>1. Name</dt><dd>Mama und Papa</dd></div>
+        <div><dt>2. Fahrlehrer</dt><dd>Philipp</dd></div>
+        <div><dt>3. Umfang</dt><dd>4 × 90 Minuten</dd></div>
+        <div><dt>4. Ort</dt><dd>bei euch zu Hause</dd></div>
+        <div class="halb"><dt>5. Ausgestellt am</dt><dd>24.12.2026</dd></div>
+        <div class="halb"><dt>6. Einzulösen bis</dt><dd>30.06.2027</dd></div>
+        <div><dt>7. Unterschrift des Fahrlehrers</dt><dd class="sig"><span>Philipp</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="blatt b3">
+      <h3 class="klein">8. Fahrstunden</h3>
+      <ol class="stunden">
+        <li><span class="kl">1</span><div><b>Passwörter und <span class="nw">E-Mail</span></b><span>Passwörter-App einrichten, <span class="nw">E-Mail-</span> und Apple-Konto doppelt sichern</span></div></li>
+        <li><span class="kl">2</span><div><b>Betrug, Einkaufen und Bezahlen</b><span>Falsche Nachrichten und falsche Shops erkennen</span></div></li>
+        <li><span class="kl">3</span><div><b>iPhone, iPad und eine Überraschung</b><span>Tricks, Fotos, WhatsApp und die App „halbe halbe“</span></div></li>
+        <li><span class="kl">4</span><div><b>Notfall und eure Wahl</b><span>Notfallkontakte, Nachlass und zwei Wunschthemen</span></div></li>
+      </ol>
+      <div class="bemerkung"><p class="klein">9. Bemerkungen</p><p>Ohne Prüfung. Mit Kaffee und Kuchen.</p></div>
+    </section>
+  </article>
+
+  <section class="lektion">
+    <h2>Eure erste Fahrstunde hattet ihr gerade.</h2>
+    <div class="saetze">
+      <div><h3>Ein QR-Code ist ein versteckter Link.</h3><p>Von außen sieht man nicht, wohin er führt. Die Kamera zeigt die Adresse kurz an. Erst lesen, dann tippen.</p></div>
+      <div><h3>Die Seite hat nur so getan.</h3><p>Nichts wurde geladen, nichts kopiert. Eine Webseite kommt nicht einfach an eure Fotos. Betrüger wollen Panik, denn wer Angst hat, tippt, zahlt oder ruft an.</p></div>
+      <div><h3>Im Ernstfall einfach schließen.</h3><p>Nichts antippen, nichts herunterladen, keine Nummer anrufen. Seite zu, und im Zweifel kurz mich fragen.</p></div>
+    </div>
+    <div class="protokoll">
+      <p class="klein">Das wusste die Seite wirklich über euer Gerät</p>
+      <dl id="fakten"></dl>
+      <p>Mehr nicht. Keine Fotos, keine Kontakte, keine Passwörter.</p>
+    </div>
+  </section>
+
+  <section class="mitnehmen">
+    <h2>Zum Mitnehmen</h2>
+    <ul class="pdfs">
+      <li><a href="gutschein.pdf" target="_blank" rel="noopener"><span><b>Gutschein</b><small>Zum Ausdrucken und Aufhängen</small></span><em>PDF <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5.5-5.5L12 15l5.5-5.5M4.5 20.5h15"/></svg></em></a></li>
+      <li><a href="lehrplan.pdf" target="_blank" rel="noopener"><span><b>Lehrplan</b><small>Was wir in den vier Fahrstunden machen</small></span><em>PDF <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5.5-5.5L12 15l5.5-5.5M4.5 20.5h15"/></svg></em></a></li>
+      <li><a href="bedingungen.pdf" target="_blank" rel="noopener"><span><b>Bedingungen</b><small>Das Kleingedruckte zum Gutschein</small></span><em>PDF <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5.5-5.5L12 15l5.5-5.5M4.5 20.5h15"/></svg></em></a></li>
+    </ul>
+    <p class="notiz">Diesmal sind es wirklich nur drei PDFs.</p>
+  </section>
+
+  <footer class="gruss">
+    <p>Frohe Weihnachten!</p>
+    <p class="hand">Euer Philipp</p>
+    <button id="nochmal" class="leise" type="button">Nochmal von vorn</button>
+    <div class="wald" aria-hidden="true"></div>
+  </footer>
+</div>
 
 <script>
-{
+(() => {
 const $ = id => document.getElementById(id);
-const scenes = ['start','hack','reveal','lesson','present'];
-const show = id => scenes.forEach(s => $(s).classList.toggle('on', s === id));
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let seen = false;
-try { seen = localStorage.getItem('xmas-seen') === '1'; } catch (e) {}
-if (seen) $('jump').hidden = false;
+const body = document.body;
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const de = n => Math.round(n).toLocaleString('de-DE');
 
-/* ---------- Device facts (what any page can see) ---------- */
+/* ───── Was jede Webseite über das Gerät sieht ───── */
 const ua = navigator.userAgent;
-let device = 'Computer', os = '';
-const ios = ua.match(/OS (\d+)[_.](\d+)/);
-if (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) device = 'iPad';
-else if (/iPhone/.test(ua)) device = 'iPhone';
-else if (/Android/.test(ua)) device = 'Android-Handy';
-else if (/Mac/.test(ua)) device = 'Mac';
-else if (/Windows/.test(ua)) device = 'Windows-PC';
-if (ios && /iPhone|iPad/.test(ua)) os = 'iOS ' + ios[1] + '.' + ios[2];
-const and = ua.match(/Android (\d+)/); if (and) os = 'Android ' + and[1];
-const now = new Date();
-const time = now.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
-const screenTxt = screen.width + ' × ' + screen.height + ' Pixel';
-let battery = '';
-try { navigator.getBattery && navigator.getBattery().then(b => { battery = Math.round(b.level * 100) + ' %'; }).catch(() => {}); } catch (e) {}
-const facts = [['Gerät', device + (os ? ', ' + os : '')], ['Uhrzeit', time + ' Uhr'], ['Bildschirm', screenTxt], ['Sprache', navigator.language || 'de']];
-$('dev').textContent = device === 'iPad' ? 'iPad' : /Handy|iPhone/.test(device) ? 'Handy' : 'Gerät';
-$('facts').innerHTML = facts.map(f => '<li><b>' + f[0] + ':</b> ' + f[1] + '</li>').join('');
+let geraet = 'Computer', system = '';
+if (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) geraet = 'iPad';
+else if (/iPhone/.test(ua)) geraet = 'iPhone';
+else if (/Android/.test(ua)) geraet = 'Android-Handy';
+else if (/Macintosh/.test(ua)) geraet = 'Mac';
+else if (/Windows/.test(ua)) geraet = 'Windows-PC';
+const apple = geraet === 'iPhone' || geraet === 'iPad';
+const vers = ua.match(/Version\/(\d+)\.(\d+)/), os = ua.match(/OS (\d+)_(\d+)/), andr = ua.match(/Android (\d+)/);
+if (apple && (vers || os)) system = (geraet === 'iPad' ? 'iPadOS ' : 'iOS ') + (vers || os)[1] + '.' + (vers || os)[2];
+if (andr) system = 'Android ' + andr[1];
+const nenn = apple ? geraet : /Handy/.test(geraet) ? 'Handy' : 'Gerät';
+const uhr = new Date().toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'}) + ' Uhr';
+document.querySelectorAll('.geraet').forEach(e => { e.textContent = nenn; });
+[['Gerät', geraet + (system ? ', ' + system : '')], ['Uhrzeit', uhr], ['Bildschirm', screen.width + ' × ' + screen.height + ' Punkte'], ['Sprache', navigator.language || 'de']].forEach(f => {
+  const dt = document.createElement('dt'), dd = document.createElement('dd');
+  dt.textContent = f[0]; dd.textContent = f[1]; $('fakten').append(dt, dd);
+});
 
-/* ---------- Canvas: snow + confetti ---------- */
-const cv = $('fx'), cx = cv.getContext('2d');
-let W = 0, H = 0, flakes = [], confetti = [], mode = 'snow';
-const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
-size(); addEventListener('resize', size);
-for (let i = 0; i < 90; i++) flakes.push({x: Math.random(), y: Math.random(), r: 1 + Math.random() * 3, s: .2 + Math.random() * .6, w: Math.random() * 6});
-const colors = ['#f6c453', '#d7263d', '#fbf8f1', '#3fbf8a', '#7fd1ff'];
-const burst = () => { for (let i = 0; i < 160; i++) confetti.push({x: W / 2, y: H * .28, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, r: Math.random() * 6.28, vr: (Math.random() - .5) * .4, c: colors[i % 5], w: 6 + Math.random() * 6, h: 4 + Math.random() * 4}); };
-let t = 0;
-const frame = () => {
-  t += 1; cx.clearRect(0, 0, W, H);
-  if (mode === 'snow') {
-    cx.fillStyle = 'rgba(255,255,255,.85)';
-    for (const f of flakes) {
-      f.y += f.s / 300 * (reduce ? .3 : 1); if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
-      cx.beginPath(); cx.arc(f.x * W + Math.sin(t / 60 + f.w) * 8, f.y * H, f.r, 0, 6.28); cx.fill();
-    }
-  }
-  for (const c of confetti) {
-    c.vy += .35; c.vx *= .99; c.x += c.vx; c.y += c.vy; c.r += c.vr;
-    cx.save(); cx.translate(c.x, c.y); cx.rotate(c.r); cx.fillStyle = c.c; cx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); cx.restore();
-  }
-  confetti = confetti.filter(c => c.y < H + 40);
-  requestAnimationFrame(frame);
-};
-requestAnimationFrame(frame);
-
-/* ---------- Sound (Web Audio, generated) ---------- */
-let ac = null, master = null, alarmTimer = null, siren = null;
-const initAudio = () => {
+/* ───── Ton: leise, erst nach dem ersten Tipp ───── */
+let ac = null, laut = null;
+const ton = () => {
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
     if (ac.state === 'suspended') ac.resume();
-    master = master || ac.createGain(); master.gain.value = .5; master.connect(ac.destination);
+    if (!laut) { laut = ac.createGain(); laut.gain.value = .5; laut.connect(ac.destination); }
   } catch (e) { ac = null; }
 };
-const beep = (f, d, type = 'square', vol = .12, at = 0) => {
-  if (!ac) return; const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + at;
-  o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, s); g.gain.exponentialRampToValueAtTime(.0001, s + d);
-  o.connect(g); g.connect(master); o.start(s); o.stop(s + d + .02);
+const piep = (hz, dauer, art = 'sine', staerke = .08, ab = 0) => {
+  if (!ac || !laut) return;
+  const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + ab;
+  o.type = art; o.frequency.value = hz;
+  g.gain.setValueAtTime(staerke, s); g.gain.exponentialRampToValueAtTime(.0001, s + dauer);
+  o.connect(g); g.connect(laut); o.start(s); o.stop(s + dauer + .02);
 };
-const startAlarm = () => {
-  if (!ac) return;
-  siren = ac.createOscillator(); const g = ac.createGain(); siren.type = 'sawtooth'; g.gain.value = .05;
-  siren.connect(g); g.connect(master); siren.start();
-  let hi = false; alarmTimer = setInterval(() => { hi = !hi; siren && siren.frequency.setValueAtTime(hi ? 880 : 620, ac.currentTime); }, 380);
-};
-const stopAudio = () => { clearInterval(alarmTimer); try { siren && siren.stop(); } catch (e) {} siren = null; };
-const bells = () => { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => { beep(f, 1.4, 'sine', .14, i * .16); beep(f * 2, .6, 'sine', .03, i * .16); }); };
+const tick = () => piep(1500 + Math.random() * 1500, .018, 'square', .012);
 
-/* ---------- Hack sequence ---------- */
-const term = $('term'), pops = $('pops');
-let timers = [], tick = null, ended = false, paid = false;
-const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-const line = (txt, bad) => { const d = document.createElement('div'); if (bad) d.className = 'bad'; d.textContent = txt; term.appendChild(d); while (term.scrollHeight > term.clientHeight && term.firstChild) term.removeChild(term.firstChild); };
-const warnings = ['SYSTEM KOMPROMITTIERT', 'Kamera wurde aktiviert', 'Mikrofon nimmt auf', 'Kontakte werden kopiert (214)', 'Virus gefunden: Trojaner.Weihnacht', 'Passwörter ausgelesen: 37', 'Online-Banking-Zugang gefunden', 'Chatverläufe werden gesendet', 'Standort wird übertragen', 'Speicher wird gelöscht', 'Fremder Zugriff erkannt', 'Fotos werden veröffentlicht'];
-const tri = '<svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 2 23 21H1z" fill="#fff"/><path d="M12 9v5m0 3v1" stroke="#d7263d" stroke-width="2.6" stroke-linecap="round"/></svg>';
-const popup = i => {
-  const p = document.createElement('div'); p.className = 'pop';
-  const r = (Math.random() * 10 - 5).toFixed(1) + 'deg'; p.style.setProperty('--r', r); p.style.transform = 'rotate(' + r + ')';
-  p.style.left = (Math.random() * Math.max(10, innerWidth - 300)) + 'px'; p.style.top = (Math.random() * Math.max(10, innerHeight - 110)) + 'px';
-  p.innerHTML = '<b>' + tri + 'WARNUNG</b><span></span>'; p.querySelector('span').textContent = warnings[i % warnings.length];
-  pops.appendChild(p); beep(1400 - (i % 4) * 180, .12, 'square', .1);
-};
-const scriptLines = [
-  ['> Zugriff auf ' + device + ' erhalten', 1], [os ? '> System: ' + os : '> System erkannt'],
-  ['> Bildschirm: ' + screenTxt], ['> Ortszeit: ' + time + ' Uhr'],
-  ['> Fotomediathek gefunden: 4.812 Bilder', 1], ['> Lese Kontakte … 214 Einträge'],
-  ['> Bankdaten gefunden!', 1], ['> FIREWALL UMGANGEN', 1]
-];
-const code = ['0x7f3a: mov eax, [passwort]', 'GET /fotos/IMG_#.jpg … 200 OK', 'chmod 777 /system/root', 'entschluessle(schluesselbund) … OK', 'upload kontakte.vcf … 214/214', 'inject payload.bin → 0x00#', 'while (true) { kopiere(daten); }', 'ssh root@geraet -p 4#', 'rm -rf /sicherheit/*', 'for (foto of fotos) sende(foto);', 'open socket 185.#.12.7:4444', 'keylogger.start(); // läuft', 'SELECT * FROM passwoerter;', 'sende chat_#.db … OK', 'kamera.aufnahme = true;', 'export bank_zugang > server'];
-const badFiles = ['fernzugriff_starten.exe', 'passwort_kopierer.dll', 'kamera_einschalten.sh', 'fotos_hochladen.bat', 'kontakte_auslesen.js', 'bank_zugang.key', 'trojaner_weihnacht.apk'];
-let stream = null;
-const addRow = (name, bad, ms) => {
-  const r = document.createElement('div'); r.className = 'row' + (bad ? ' bad' : '');
-  r.innerHTML = '<span><b></b><em>0 %</em></span><i><u></u></i>'; r.querySelector('b').textContent = name;
-  $('rows').appendChild(r); const u = r.querySelector('u'), em = r.querySelector('em'); u.style.transitionDuration = ms + 'ms';
-  requestAnimationFrame(() => requestAnimationFrame(() => { u.style.width = '100%'; }));
-  const t0 = Date.now(); const iv = setInterval(() => { const p = Math.min(100, Math.round((Date.now() - t0) / ms * 100)); em.textContent = p >= 100 ? 'fertig' : p + ' %'; if (p >= 100 || ended) clearInterval(iv); }, 80);
-};
-const runHack = () => {
-  ended = false; paid = false; term.textContent = ''; pops.textContent = ''; $('rows').textContent = ''; $('ransom').classList.remove('on');
-  ['b1', 'b2', 'b3'].forEach(b => $(b).style.width = '0'); ['p1', 'p2', 'p3'].forEach(b => $(b).textContent = '0 %');
-  $('count').textContent = '00:10'; $('dl').className = ''; $('dlh').textContent = 'Download';
-  $('hack').classList.add('calm'); show('hack'); mode = 'off';
-  // phase 1: harmless looking download (0-2.6s)
-  addRow('Gutschein_Weihnachten.pdf', 0, 2200);
-  // phase 2: more and more files, code runs in the background
-  later(() => {
-    $('hack').classList.remove('calm'); $('dl').classList.add('evil'); $('dlh').innerHTML = tri + '7 weitere Dateien werden geladen …';
-    try { navigator.vibrate && navigator.vibrate([300, 100, 300]); } catch (e) {}
-    beep(180, .5, 'sawtooth', .12);
-    stream = setInterval(() => { line(code[Math.floor(Math.random() * code.length)].replace('#', Math.floor(Math.random() * 900 + 100))); }, 70);
-  }, 2700);
-  badFiles.forEach((f, i) => later(() => { addRow(f, 1, 500 + Math.random() * 900); beep(500 - i * 40, .08, 'square', .08); }, 2900 + i * 340));
-  scriptLines.forEach((l, i) => later(() => line(l[0], l[1]), 3100 + i * 330));
-  if (battery) later(() => line('> Akku: ' + battery), 4400);
-  // phase 3: alarm
-  later(() => { $('dl').classList.add('gone'); $('hack').classList.add('shake', 'alarm'); startAlarm(); }, 5700);
-  for (let i = 0; i < 12; i++) later(() => popup(i), 5800 + i * 480);
-  // phase 4: ransom + countdown
-  later(() => {
-    $('ransom').classList.add('on');
-    let n = 10; const prog = [0, 0, 0];
-    tick = setInterval(() => {
-      n -= 1; $('count').textContent = '00:' + String(n).padStart(2, '0');
-      prog.forEach((v, i) => { prog[i] = Math.min(99, v + 10 + Math.random() * (8 + i * 2)); $('b' + (i + 1)).style.width = prog[i] + '%'; $('p' + (i + 1)).textContent = Math.round(prog[i]) + ' %'; });
-      try { navigator.vibrate && navigator.vibrate(120); } catch (e) {}
-      if (n <= 3) endHack();
-    }, 1000);
-  }, 6900);
-};
-const endHack = () => {
-  if (ended) return; ended = true;
-  timers.forEach(clearTimeout); timers = []; clearInterval(tick); clearInterval(stream); stopAudio();
-  try { navigator.vibrate && navigator.vibrate(0); } catch (e) {}
-  $('hack').classList.remove('shake', 'alarm', 'calm');
-  setTimeout(() => {
-    show('reveal'); mode = 'snow'; ['wink', 'r1', 'r2', 'r3', 'toLesson'].forEach(id => $(id).classList.remove('show'));
-    setTimeout(() => { $('wink').classList.add('show'); beep(523, .25, 'sine', .14); beep(784, .5, 'sine', .14, .18); }, 500);
-    setTimeout(() => $('r1').classList.add('show'), 1100);
-    setTimeout(() => $('r2').classList.add('show'), 2200);
-    setTimeout(() => $('r3').classList.add('show'), 3600);
-    setTimeout(() => $('toLesson').classList.add('show'), 4600);
-  }, 700);
-};
-$('pay').addEventListener('click', () => { paid = true; beep(200, .5, 'sawtooth', .15); });
-$('skip').addEventListener('click', endHack);
+/* ───── Ablaufsteuerung ───── */
+let plan = [], lauf = 0, aufgeloest = false;
+const spaeter = (ms, fn) => plan.push(setTimeout(fn, ms));
+const stopp = () => { plan.forEach(clearTimeout); plan = []; lauf++; };
+const sog = $('sog'), start = $('start'), log = $('log');
 
-/* ---------- Lesson ---------- */
-const cards = $('cards'), dots = [...$('dots').children];
-const wide = matchMedia('(min-width:700px)');
-const idx = () => wide.matches ? 3 : Math.round(cards.scrollLeft / (cards.firstElementChild.offsetWidth + 14));
-const upd = () => { const i = idx(); dots.forEach((d, j) => d.classList.toggle('on', i === j)); $('next').textContent = i >= 3 ? 'Und jetzt: euer Geschenk' : 'Weiter'; };
-cards.addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd);
-$('next').addEventListener('click', () => { const i = idx(); if (i >= 3) return openGift(); cards.children[i + 1].scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'}); });
-addEventListener('keydown', e => { if (!$('lesson').classList.contains('on')) return; const i = idx(); if (e.key === 'ArrowRight' && i < 3) cards.children[i + 1].scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'}); if (e.key === 'ArrowLeft' && i > 0) cards.children[i - 1].scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'}); });
-$('toLesson').addEventListener('click', () => { $('paid').hidden = !paid; show('lesson'); mode = 'off'; cards.scrollLeft = 0; upd(); });
+/* Überschrift in einzelne Zeichen zerlegen, damit sie zerfallen kann */
+const zeichen = [];
+document.querySelectorAll('#titel .z').forEach(z => {
+  const text = z.textContent; z.textContent = '';
+  [...text].forEach(b => { const s = document.createElement('span'); s.className = 'c'; s.textContent = b; z.appendChild(s); if (b !== ' ') zeichen.push(s); });
+  z.setAttribute('aria-hidden', 'true');
+});
+const kram = '01{}<>/\\#$%&=+*;:[]_|';
+const zerfall = anteil => {
+  const soll = Math.floor(zeichen.length * anteil);
+  const frei = zeichen.filter(s => !s.classList.contains('x'));
+  while (zeichen.length - frei.length < soll && frei.length) frei.splice(Math.floor(Math.random() * frei.length), 1)[0].classList.add('x');
+  zeichen.forEach(s => { if (s.classList.contains('x') && Math.random() < .35) s.textContent = kram[Math.floor(Math.random() * kram.length)]; });
+};
 
-/* ---------- Gift ---------- */
-const topics = [['1. Passwörter und E-Mail', 'Passwörter-App einrichten, E-Mail- und Apple-Konto doppelt sichern'], ['2. Betrug, Einkaufen und Bezahlen', 'Falsche Nachrichten und falsche Shops erkennen'], ['3. iPhone, iPad und eine Überraschung', 'Tricks, Fotos, WhatsApp und die App „halbe halbe“'], ['4. Notfall und eure Wahl', 'Notfallkontakte, Nachlass und zwei Wunschthemen']];
-const tick2 = '<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f6c453"/><path d="m7 12.5 3.2 3L17 8.5" fill="none" stroke="#3a2a00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-$('learn').innerHTML = topics.map(x => '<li>' + tick2 + '<span><b>' + x[0] + '</b>' + x[1] + '</span></li>').join('');
-const openGift = () => {
+/* Eine Zeile im Protokoll: meist eine Datei, die das Gerät verlässt, dazwischen ein kurzer Befehl */
+const befehle = ['for (foto of fotos) sende(foto)', 'kopiere(kontakte, 214)', 'oeffne("schluesselbund")', 'passwoerter.forEach(sende)', 'verbinde("203.0.113.7:4444")', 'lies(nachrichten, "alle")', 'chmod 777 /privat', 'kamera.bereit = true', 'standort.merken()', 'while (true) kopiere(daten)', 'packe("alles.zip", "/' + nenn.toLowerCase() + '")', 'SELECT * FROM nachrichten'];
+const zwei = (n, l = 2) => String(n).padStart(l, '0');
+const zufall = n => Math.floor(Math.random() * n);
+const mb = (a, b) => (a + Math.random() * b).toFixed(1).replace('.', ',') + ' MB';
+const zeile = n => {
+  const d = document.createElement('div');
+  if (n % 5 === 4) { d.className = 'c'; d.textContent = '$ ' + befehle[Math.floor(n / 5) % befehle.length]; }
+  else {
+    const w = Math.random(), a = document.createElement('span'), b = document.createElement('em');
+    if (w < .55) { a.textContent = '↑ IMG_' + (1000 + zufall(4812)) + '.jpg'; b.textContent = mb(1.2, 3.4); }
+    else if (w < .74) { a.textContent = '↑ kontakt_' + zwei(1 + zufall(214), 3) + '.vcf'; b.textContent = '4 KB'; }
+    else if (w < .93) { a.textContent = '↑ nachrichten_' + (2019 + zufall(8)) + '-' + zwei(1 + zufall(12)) + '.db'; b.textContent = mb(3, 40); }
+    else { a.textContent = '↑ passwort_' + zwei(1 + zufall(37)) + '.txt'; b.textContent = '1 KB'; }
+    d.append(a, b);
+  }
+  log.appendChild(d);
+  if (log.childElementCount > 46) log.firstChild.remove();
+  if (n % 3 === 0) tick();
+};
+
+const werte = [[4812, 2200, 5200], [214, 2200, 1700], [12406, 2500, 4300], [37, 3000, 2300]].map((w, i) => ({summe: w[0], ab: w[1], dauer: w[2], zahl: $('z' + i), balken: $('z' + i).parentNode.querySelector('u')}));
+const ALLES = 4812 + 214 + 12406 + 37;
+
+/* Tippen wie an einer Konsole */
+const tippe = (el, text, takt, dann) => {
+  el.classList.add('tippt'); el.textContent = '';
+  [...text].forEach((b, i) => spaeter(i * takt, () => { el.textContent += b; if (b !== ' ') piep(900, .02, 'square', .01); }));
+  spaeter(text.length * takt, () => dann && dann());
+};
+
+/* 1 · Der Tipp auf den Gutschein */
+const los = () => {
+  if ($('los').disabled) return;
+  ton(); $('los').disabled = true; $('los').classList.add('laedt');
+  $('kt').textContent = 'Gutschein.pdf wird geladen …'; $('sprung').hidden = true; $('datei').hidden = false;
+  piep(660, .14);
+  spaeter(1750, () => { $('kt').textContent = 'Geladen'; $('datei').textContent = 'Gutschein.pdf · geladen'; piep(880, .18); });
+  spaeter(2450, schreck);
+};
+
+/* 2 · Die Karte kippt, der Zähler läuft */
+const schreck = () => {
+  const L = lauf, t0 = performance.now();
+  body.dataset.akt = 'sog'; sog.hidden = false; start.classList.add('infiziert');
+  try { navigator.vibrate && navigator.vibrate(180); } catch (e) {}
+  let letzte = -999, n = 0, wechsel = 0;
+  const schritt = jetzt => {
+    if (L !== lauf) return;
+    const t = jetzt - t0, p = Math.min(1, t / 7400);
+    const dateien = Math.max(1, Math.round(ALLES * p * p * p));
+    $('mehr').textContent = dateien === 1 ? '+ 1 weitere Datei' : '+ ' + de(dateien) + ' weitere Dateien';
+    if (!ruhig && t < 2300 && t - wechsel > 70) { wechsel = t; zerfall(Math.min(1, t / 1700)); }
+    const abstand = ruhig ? 260 : Math.max(48, 250 - t / 7);
+    if (t - letzte > abstand && t < 7400) { letzte = t; zeile(n++); }
+    werte.forEach(w => {
+      const q = Math.min(1, Math.max(0, (t - w.ab) / w.dauer));
+      w.zahl.textContent = de(w.summe * (1 - (1 - q) * (1 - q)));
+      w.balken.style.transform = 'scaleX(' + q + ')';
+    });
+    if (t < 7600) requestAnimationFrame(schritt);
+  };
+  requestAnimationFrame(schritt);
+  spaeter(2000, () => sog.classList.add('laeuft'));
+  spaeter(8000, () => sog.classList.add('still'));
+  spaeter(8900, schluss);
+};
+
+/* 3 · Stille, dann zwei getippte Zeilen */
+const schluss = () => {
+  sog.classList.add('ende');
+  tippe($('s1'), 'Übertragung abgeschlossen.', 36, () => {
+    spaeter(1700, () => {
+      $('s1').classList.remove('tippt');
+      tippe($('s2t'), 'Nur Spaß ', 85, () => {
+        $('s2t').classList.remove('tippt'); $('zw').classList.add('a');
+        spaeter(110, () => $('zw').classList.add('b'));
+        spaeter(1000, aufloesen);
+      });
+    });
+  });
+};
+
+/* 4 · Aus ;) wird ein Gesicht, die Seite wird wieder hell */
+const landen = () => {
+  $('zw').style.visibility = 'hidden';
+  $('gesicht').classList.add('da');
+  sog.classList.add('text');
+  setTimeout(() => $('gesicht').classList.add('lebt'), 650);
+};
+const aufloesen = () => {
+  if (aufgeloest) return; aufgeloest = true;
+  const L = lauf;
+  body.dataset.akt = 'aus'; sog.classList.add('hell');
+  piep(523, .3, 'sine', .09); piep(784, .6, 'sine', .09, .2);
+  if (ruhig) return landen();
+  const zw = $('zw'), von = zw.getBoundingClientRect(), nach = $('gesicht').getBoundingClientRect();
+  const k = (nach.width / 80) / (von.height / 64);
+  const dx = nach.left + nach.width * .5 - (von.left + von.width / 2);
+  const dy = nach.top + nach.height * .55 - (von.top + von.height / 2);
+  const t0 = performance.now(), dauer = 950;
+  const flug = jetzt => {
+    if (L !== lauf) return;
+    let p = Math.min(1, (jetzt - t0) / dauer); p = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    zw.style.transform = 'translate(' + dx * p + 'px,' + dy * p + 'px) scale(' + (1 + (k - 1) * p) + ')';
+    $('zwg').setAttribute('transform', 'rotate(' + 90 * p + ' 30 32)');
+    if (p < 1) requestAnimationFrame(flug); else landen();
+  };
+  requestAnimationFrame(flug);
+};
+
+/* Abkürzen: sofort zur Entwarnung */
+const abkuerzen = () => {
+  stopp(); aufgeloest = true;
+  body.dataset.akt = 'aus';
+  sog.hidden = false; start.classList.add('infiziert');
+  sog.classList.add('laeuft', 'still', 'ende', 'hell');
+  $('s1').textContent = ''; $('s1').classList.remove('tippt');
+  $('s2t').textContent = 'Nur Spaß'; $('s2t').classList.remove('tippt');
+  landen();
+};
+
+/* 5 · Das Geschenk */
+const geschenk = () => {
+  stopp();
   try { localStorage.setItem('xmas-seen', '1'); } catch (e) {}
-  initAudio(); show('present'); mode = 'snow'; $('present').scrollTop = 0;
-  const box = $('box'), v = $('voucher'); box.classList.remove('open'); v.classList.remove('show');
-  document.querySelectorAll('#present .fade').forEach(f => f.classList.remove('show'));
-  setTimeout(() => { box.classList.add('open'); burst(); bells(); }, 500);
-  setTimeout(() => v.classList.add('show'), 1100);
-  document.querySelectorAll('#present .fade').forEach((f, i) => setTimeout(() => f.classList.add('show'), 1800 + i * 350));
+  sog.hidden = true; start.hidden = true; $('geschenk').hidden = false;
+  body.dataset.akt = 'geschenk'; scrollTo(0, 0);
+  const schein = $('schein');
+  if (!ruhig) { schein.classList.add('gefaltet'); requestAnimationFrame(() => requestAnimationFrame(() => schein.classList.remove('gefaltet'))); }
+  ton(); [523, 659, 784, 1047].forEach((hz, i) => piep(hz, 1.1, 'sine', .06, .5 + i * .14));
 };
 
-/* ---------- Start ---------- */
-const begin = () => {
-  initAudio();
-  $('loading').textContent = 'Gutschein wird geladen …';
-  beep(660, .15, 'sine', .1);
-  setTimeout(runHack, 700);
-};
-$('go').addEventListener('click', begin);
-$('gift').addEventListener('click', begin);
-$('gift').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); begin(); } });
-$('jump').addEventListener('click', openGift);
-$('again').addEventListener('click', () => { show('start'); mode = 'snow'; $('loading').textContent = 'Euer Gutschein liegt zum Abholen bereit.'; $('jump').hidden = false; });
-}
+$('los').addEventListener('click', los);
+$('skip').addEventListener('click', abkuerzen);
+$('weiter').addEventListener('click', geschenk);
+$('sprung').addEventListener('click', geschenk);
+$('nochmal').addEventListener('click', () => { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} location.reload(); });
+
+let gesehen = false;
+try { gesehen = localStorage.getItem('xmas-seen') === '1'; } catch (e) {}
+if (gesehen) { $('sprung').hidden = false; $('datei').hidden = true; }
+if (location.hash === '#geschenk') geschenk();
+})();
 </script>
 </body>
 </html>
