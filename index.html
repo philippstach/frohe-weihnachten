@@ -38,7 +38,7 @@
 *{box-sizing:border-box}
 html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100%;background:var(--schnee);color:var(--tanne);font:400 19px/1.45 var(--text);overflow-x:hidden;-webkit-tap-highlight-color:transparent;transition:background-color 1.3s ease,color 1.3s ease}
-body[data-akt="sog"]{background:var(--nacht);color:#e3ebe5}
+body[data-akt="sog"]{background:var(--nacht);color:#e3ebe5;transition-duration:.5s}
 body:not([data-akt="geschenk"]){height:100%;overflow:hidden}
 [hidden]{display:none!important}
 h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}
@@ -83,35 +83,57 @@ a{color:inherit}
 #start.infiziert .anhaenger{animation:fall 1s cubic-bezier(.55,0,.9,.45) .15s forwards}
 #start.infiziert .schnur{opacity:0;transition:opacity .1s .15s}
 #start.infiziert .marke{opacity:0;transition:opacity .2s}
-#start.infiziert .lead,#start.infiziert .abholen,#start.infiziert .wald{opacity:0;transition:opacity .9s .5s}
-#start.infiziert #titel{opacity:0;transition:opacity .7s 1.5s}
+#start.infiziert .lead,#start.infiziert .abholen,#start.infiziert .wald{opacity:0;transition:opacity .5s .15s}
+#start.infiziert #titel{opacity:0;transition:opacity .5s .95s}
 
 /* ───────── Der Schreck ───────── */
-#sog{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;font-family:var(--mono);
+#sog{--alarm:#ff5a45;position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;font-family:var(--mono);
   padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + var(--rand)) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + var(--rand))}
+/* Roter Rand, der langsam atmet, und ein Balken, der mit dem Kopieren wächst */
+#sog::before{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 6px rgba(226,48,28,.42);opacity:0;transition:opacity 1.2s}
+#sog.klaut::before{opacity:1;animation:atem 3.4s ease-in-out infinite}
+@keyframes atem{50%{opacity:.4}}
+#strich{position:absolute;left:0;top:0;width:100%;height:5px;background:var(--alarm);transform:scaleX(0);transform-origin:0 50%;transition:opacity .6s}
 .kopf{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:46px;transition:opacity .6s}
 #status{font-size:12.5px;line-height:1.4;transition:opacity .6s}
-#status span{display:block;opacity:.6}
-#status b{display:block;font-weight:500;font-size:15px;color:#ff6b58;font-variant-numeric:tabular-nums}
-.werte{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;margin-top:22px;opacity:0;transition:opacity .7s}
-#sog.laeuft .werte{opacity:1}
-.zl{display:block;font:600 13.5px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;opacity:.6}
-.zn{display:block;margin-top:5px;font-weight:300;font-size:clamp(30px,9.6vw,42px);line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.zv{display:block;font-size:11.5px;opacity:.5}
-.z i{display:block;height:2px;margin-top:9px;background:rgba(227,235,229,.16)}
-.z i u{display:block;height:100%;background:#ff6b58;transform:scaleX(0);transform-origin:0 50%}
-#log{flex:1;min-height:0;margin-top:20px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;font-size:12.5px;line-height:1.6;transition:opacity .6s;
-  -webkit-mask-image:linear-gradient(transparent,#000 42%);mask-image:linear-gradient(transparent,#000 42%)}
-#log div{display:flex;justify-content:space-between;gap:14px;white-space:nowrap;opacity:.58}
-#log div.c{opacity:1}
-#log span{overflow:hidden;text-overflow:ellipsis}
-#log em{flex:none;font-style:normal;opacity:.65}
-#sog.still .werte,#sog.still #log,#sog.still #status{opacity:0}
+#status b{display:flex;align-items:center;gap:9px;font:600 15px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--alarm)}
+#status b i{width:9px;height:9px;border-radius:50%;background:currentColor;animation:puls 1.7s ease-in-out infinite}
+@keyframes puls{50%{opacity:.2}}
+#status span{display:block;margin-top:6px;opacity:.6}
+/* Erst die Ansage … */
+#hallo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.55em;font-weight:500;font-size:clamp(23px,7vw,31px);line-height:1.22;letter-spacing:-.035em;transition:opacity .45s;
+  padding:0 calc(env(safe-area-inset-right) + var(--rand)) 8vh calc(env(safe-area-inset-left) + var(--rand))}
+#hallo p.rot{color:var(--alarm)}
+#sog.klaut #hallo{opacity:0}
+/* … dann läuft die Zahl, und darunter steht, was gerade mitgeht */
+#klau{flex:1;min-height:0;display:flex;flex-direction:column;opacity:0;transition:opacity .5s}
+#sog.klaut #klau{opacity:1}
+.menge{margin-top:12px}
+.pz{font:700 clamp(104px,33vw,140px)/.84 var(--display);letter-spacing:-.02em;transition:color .4s}
+.pz em{font-style:normal;font-size:.44em;margin-left:.08em;color:var(--alarm)}
+#sog.voll .pz{color:var(--alarm)}
+#pt{margin-top:14px;font:600 19px/1.25 var(--text)}
+#pd{margin-top:3px;font-size:12.5px;opacity:.6;font-variant-numeric:tabular-nums}
+#log{flex:1;min-height:0;margin-top:16px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%)}
+#log .f{flex:none;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:baseline;margin-top:5px;padding:10px 0 9px;border-top:1px solid rgba(227,235,229,.2);font-family:var(--text);animation:rein .4s ease both}
+#log .f b{font:600 12.5px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--alarm)}
+#log .f em{font-style:normal;font:500 11px/1 var(--mono);opacity:.6}
+#log .f span{grid-column:1/-1;margin-top:6px;font-weight:600;font-size:18.5px;line-height:1.22}
+#log .d{flex:none;display:flex;justify-content:space-between;gap:14px;white-space:nowrap;font-size:12px;line-height:1.6;opacity:.48}
+#log .d.c{opacity:.8}
+#log .d span{overflow:hidden;text-overflow:ellipsis}
+#log .d em{flex:none;font-style:normal;opacity:.7}
+@keyframes rein{from{opacity:0;transform:translateY(10px)}}
+#sog.still #klau,#sog.still #status,#sog.still #strich,#sog.still::before{opacity:0}
+#sog.still::before{animation:none}
 
 /* Schluss und Auflösung: dieselbe Fläche, erst dunkel, dann hell */
-#schluss{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
+#schluss{position:absolute;inset:0;display:none;flex-direction:column;overflow-y:auto;
   padding:calc(env(safe-area-inset-top) + 70px) calc(env(safe-area-inset-right) + var(--rand)) calc(env(safe-area-inset-bottom) + 30px) calc(env(safe-area-inset-left) + var(--rand))}
 #sog.ende #schluss{display:flex}
+#schluss::before,#schluss::after{content:"";flex:1}
+#schluss>*{flex:none}
 .slot{position:relative;height:140px}
 #s1{position:absolute;left:0;bottom:14px;font-size:clamp(16px,5.2vw,22px);transition:opacity .5s}
 #s2{font-family:var(--mono);word-spacing:-.28em;font-size:clamp(32px,10vw,46px);font-weight:500;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
@@ -142,7 +164,7 @@ a{color:inherit}
 #sog.text .entwarnung>:nth-child(2){transition-delay:.7s}
 #sog.text .entwarnung>:nth-child(3){transition-delay:1.5s}
 #weiter{margin-top:10px}
-#sog.hell .kopf{opacity:0;pointer-events:none}
+#sog.hell .kopf,#sog.hell #strich{opacity:0;pointer-events:none}
 #sog.hell #s1{opacity:0}
 
 /* ───────── Das Geschenk ───────── */
@@ -236,12 +258,12 @@ a{color:inherit}
   .etikett .fz{font-size:15px}
   .etikett .tp{font-size:26px}
 
-  #sog{display:grid;grid-template:auto 1fr/minmax(300px,36%) 1fr;column-gap:56px;padding-top:calc(env(safe-area-inset-top) + 30px);padding-bottom:calc(env(safe-area-inset-bottom) + 30px)}
-  .kopf{grid-column:1/-1}
-  #status{font-size:15px}#status b{font-size:19px}
-  .werte{grid-template-columns:1fr;align-content:start;gap:40px;margin-top:44px}
-  .zl{font-size:16px}.zn{font-size:76px}.zv{font-size:14px}
-  #log{margin-top:40px;font-size:16px}
+  #sog{padding-top:calc(env(safe-area-inset-top) + 30px);padding-bottom:calc(env(safe-area-inset-bottom) + 30px)}
+  #status{font-size:15px}#status b{font-size:18px}
+  #hallo{font-size:44px;padding-left:max(var(--rand),calc(50% - 330px))}
+  .menge{margin-top:34px}.pz{font-size:260px}#pt{font-size:24px;margin-top:22px}#pd{font-size:15px;margin-top:6px}
+  #log{margin-top:30px}
+  #log .f{padding:14px 0 12px}#log .f b{font-size:14.5px}#log .f em{font-size:13px}#log .f span{font-size:25px}#log .d{font-size:15px}
   #schluss{padding-left:max(var(--rand),calc(50% - 330px));padding-right:var(--rand)}
   .slot{height:196px}
   #gesicht{width:150px;height:150px;left:-6px;bottom:28px}
@@ -299,7 +321,8 @@ a{color:inherit}
   .abholen{margin-top:26px}
   #start{padding-bottom:calc(env(safe-area-inset-bottom) + 92px)}
   .wald{height:62px}
-  .werte{gap:20px;margin-top:26px}.zn{font-size:52px}
+  #klau{display:grid;grid-template-columns:minmax(300px,40%) 1fr;column-gap:56px}
+  .menge{margin-top:18px}.pz{font-size:180px}#log{margin-top:18px}
 }
 /* Kleine Handys */
 @media (max-width:699px) and (max-height:640px){
@@ -314,12 +337,17 @@ a{color:inherit}
   .knopf{min-height:56px}
   #start{padding-bottom:calc(env(safe-area-inset-bottom) + 48px)}
   .wald{height:34px}
+  #schluss{padding-top:calc(env(safe-area-inset-top) + 24px);padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}
+  .slot{height:104px}#gesicht{width:88px;height:88px;bottom:14px}
+  .entwarnung{gap:10px;margin-top:12px;font-size:16.5px}.entwarnung p:first-child{font-size:20px}
+  #weiter{margin-top:4px}
 }
 @media (prefers-reduced-motion:reduce){
   .anhaenger{animation:none}
   #start.infiziert .anhaenger{animation:none;opacity:0;transition:opacity .6s}
   .blatt{transition:none}
   .tippt::after{animation:none}
+  #sog.klaut::before,#status b i,#log .f{animation:none}
   #gesicht.lebt .zu{animation:none;opacity:1}
   #gesicht.lebt .auf{animation:none}
 }
@@ -346,16 +374,19 @@ a{color:inherit}
 
 <!-- 2. Der Schreck und seine Auflösung -->
 <section id="sog" hidden aria-label="Gespielter Datenabfluss">
+  <i id="strich"></i>
   <div class="kopf">
-    <p id="status"><span>Gutschein.pdf · geladen</span><b id="mehr">+ 1 weitere Datei</b></p>
+    <p id="status"><b><i></i>Fremder Zugriff</b><span id="wer"></span></p>
   </div>
-  <div class="werte" aria-hidden="true">
-    <div class="z"><span class="zl">Fotos</span><span class="zn" id="z0">0</span><span class="zv">von 4.812</span><i><u></u></i></div>
-    <div class="z"><span class="zl">Kontakte</span><span class="zn" id="z1">0</span><span class="zv">von 214</span><i><u></u></i></div>
-    <div class="z"><span class="zl">Nachrichten</span><span class="zn" id="z2">0</span><span class="zv">von 12.406</span><i><u></u></i></div>
-    <div class="z"><span class="zl">Passwörter</span><span class="zn" id="z3">0</span><span class="zv">von 37</span><i><u></u></i></div>
+  <div id="hallo" aria-hidden="true"></div>
+  <div id="klau" aria-hidden="true">
+    <div class="menge">
+      <p class="pz"><span id="pz">0</span><em>%</em></p>
+      <p id="pt"></p>
+      <p id="pd"></p>
+    </div>
+    <div id="log"></div>
   </div>
-  <div id="log" aria-hidden="true"></div>
 
   <div id="schluss">
     <div class="slot">
@@ -372,7 +403,7 @@ a{color:inherit}
     <h2 id="s2" aria-label="Nur Spaß"><span id="s2t"></span><svg id="zw" viewBox="0 0 60 64" aria-hidden="true"><g id="zwg" fill="currentColor"><g class="t1"><circle cx="14" cy="22" r="4.6"/><path d="M14 37.4a4.6 4.6 0 0 1 4.6 4.6c0 5-2.6 9.2-7.4 12l-1.3-1.9c2.6-1.8 4-3.7 4.3-5.5A4.6 4.6 0 1 1 14 37.4z"/></g><path class="kl t2" d="M34 7Q50 32 34 57"/></g></svg></h2>
     <div class="entwarnung">
       <p>Es ist nichts passiert. Euer <span class="geraet">Handy</span> ist völlig in Ordnung.</p>
-      <p>Die Seite hat nichts geladen und nichts kopiert. Sie hat nur so getan. Genau so fangen echte Betrugsversuche an: ein Code, ein Knopf, ein Download.</p>
+      <p id="beichte">Die Seite hat nichts geladen und nichts kopiert. Eure Namen, Kapstadt und die Volksbank habe ich vorher selbst hineingeschrieben. Genau so fangen echte Betrugsversuche an: ein Code, ein Knopf, ein Download.</p>
       <button id="weiter" class="knopf" type="button"><span class="kt">Zum echten Geschenk</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
     </div>
   </div>
@@ -384,13 +415,13 @@ a{color:inherit}
 
   <section class="auftakt">
     <h1>Ein Internet-Führerschein. Mit mir als Fahrlehrer.</h1>
-    <p>Euer Geschenk ist Zeit mit mir: Ich komme viermal zu euch, und wir machen Handy, iPad und Passwörter gemeinsam sicher. In Ruhe, mit Kaffee und Kuchen. In jeder Stunde bleibt Zeit für eure Fragen.</p>
+    <p>Euer Geschenk ist Zeit mit mir: Ich komme viermal zu euch, und wir machen Handy, iPad und Passwörter gemeinsam sicher. In Ruhe. In jeder Stunde bleibt Zeit für eure Fragen.</p>
   </section>
 
   <article class="schein" id="schein" aria-label="Gutschein für den Internet-Führerschein">
     <section class="blatt b1">
       <div class="b1-kopf"><span class="oval" aria-hidden="true">www</span><span class="nr">Nr. XMAS-2026-0001</span></div>
-      <p class="klein">Gutschein · Modell Weihnachten 2026</p>
+      <p class="klein">Gutschein · Weihnachten 2026</p>
       <h2 class="schein-titel">Internet-<br>Führerschein</h2>
       <p class="sprachen" aria-hidden="true">Permis d’internet · Internet licence · Patente di internet · Internetrijbewijs · Permiso de internet · Internetkørekort</p>
       <div class="bild" aria-hidden="true">
@@ -422,10 +453,10 @@ a{color:inherit}
 
     <section class="blatt b2">
       <dl class="felder">
-        <div><dt>1. Name</dt><dd>Mama und Papa</dd></div>
+        <div><dt>1. Name</dt><dd id="f-name">Beate und Ralf</dd></div>
         <div><dt>2. Fahrlehrer</dt><dd>Philipp</dd></div>
         <div><dt>3. Umfang</dt><dd>4 × 90 Minuten</dd></div>
-        <div><dt>4. Ort</dt><dd>bei euch zu Hause</dd></div>
+        <div><dt>4. Ort</dt><dd id="f-ort">Sofa, Carl-Polak-Str. 41</dd></div>
         <div class="halb"><dt>5. Ausgestellt am</dt><dd>24.12.2026</dd></div>
         <div class="halb"><dt>6. Einzulösen bis</dt><dd>23.12.2027</dd></div>
       </dl>
@@ -439,7 +470,7 @@ a{color:inherit}
         <li><span class="kl">3</span><div><b>iPhone, iPad und eine Überraschung</b><span>Tricks, Fotos, WhatsApp und die App „halbe halbe“</span></div></li>
         <li><span class="kl">4</span><div><b>Notfall und eure Wahl</b><span>Notfallkontakte, Nachlass und zwei Wunschthemen</span></div></li>
       </ol>
-      <div class="bemerkung"><p class="klein">8. Bemerkungen</p><p>Ohne Prüfung. Mit Kaffee und Kuchen.</p></div>
+      <div class="bemerkung"><p class="klein">8. Bemerkungen</p><p>Ohne Prüfung. Mit Hausaufgaben.</p></div>
     </section>
   </article>
 
@@ -460,9 +491,9 @@ a{color:inherit}
   <section class="mitnehmen">
     <h2>Zum Mitnehmen</h2>
     <ul class="pdfs">
-      <li><a href="gutschein.pdf" target="_blank" rel="noopener"><span><b>Gutschein</b><small>Zum Ausdrucken und Aufhängen</small></span><em>PDF <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5.5-5.5L12 15l5.5-5.5M4.5 20.5h15"/></svg></em></a></li>
+      <li><a id="pdf-gutschein" href="gutschein.pdf" target="_blank" rel="noopener"><span><b>Gutschein</b><small>Zum Ausdrucken und Aufhängen</small></span><em>PDF <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5.5-5.5L12 15l5.5-5.5M4.5 20.5h15"/></svg></em></a></li>
       <li><a href="lehrplan.pdf" target="_blank" rel="noopener"><span><b>Lehrplan</b><small>Was wir in den vier Fahrstunden machen</small></span><em>PDF <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5.5-5.5L12 15l5.5-5.5M4.5 20.5h15"/></svg></em></a></li>
-      <li><a href="bedingungen.pdf" target="_blank" rel="noopener"><span><b>Bedingungen</b><small>Das Kleingedruckte zum Gutschein</small></span><em>PDF <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5.5-5.5L12 15l5.5-5.5M4.5 20.5h15"/></svg></em></a></li>
+      <li><a id="pdf-bedingungen" href="bedingungen.pdf" target="_blank" rel="noopener"><span><b>Bedingungen</b><small>Das Kleingedruckte zum Gutschein</small></span><em>PDF <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5.5-5.5L12 15l5.5-5.5M4.5 20.5h15"/></svg></em></a></li>
     </ul>
     <p class="notiz">Diesmal sind es wirklich nur drei PDFs.</p>
   </section>
@@ -539,29 +570,62 @@ const zerfall = anteil => {
   zeichen.forEach(s => { if (s.classList.contains('x') && Math.random() < .35) s.textContent = kram[Math.floor(Math.random() * kram.length)]; });
 };
 
-/* Eine Zeile im Protokoll: meist eine Datei, die das Gerät verlässt, dazwischen ein kurzer Befehl */
-const befehle = ['for (foto of fotos) sende(foto)', 'kopiere(kontakte, 214)', 'oeffne("schluesselbund")', 'passwoerter.forEach(sende)', 'verbinde("203.0.113.7:4444")', 'lies(nachrichten, "alle")', 'chmod 777 /privat', 'kamera.bereit = true', 'standort.merken()', 'while (true) kopiere(daten)', 'packe("alles.zip", "/' + nenn.toLowerCase() + '")', 'SELECT * FROM nachrichten'];
+/* ───── Was die Szene sagt. {G} ist das Gerät, mit dem die Seite geöffnet wurde ───── */
+const T = {
+  hallo: ["Hallo Beate.", "Hallo Ralf.", "Wir kopieren jetzt euer {G}."],
+  von: "{G} von Beate und Ralf",
+  funde: [["Kontakte", "Leni, Theo, Beni, Caro, Philipp und 209 weitere"], ["Fotos", "Kapstadt, Südafrika · 412 Bilder"], ["Fotos", "AIDA, an Bord · 268 Bilder"], ["Standort", "Zuhause in Weyhe"], ["Banking", "Volksbank Syke · Zugangsdaten"], ["Passwörter", "37 gespeichert, alle lesbar"], ["Nachrichten", "Chats mit Caro, Beni und Philipp"], ["Kamera und Mikrofon", "eingeschaltet"]],
+  dateien: ["kontakt_Leni.vcf", "kontakt_Theo.vcf", "kontakt_Beni.vcf", "Kapstadt_0412.jpg", "Tafelberg_Panorama.jpg", "AIDA_Bordkarte.pdf", "AIDA_Kabine_0031.jpg", "Weyhe_Zuhause.gps", "Weyhe_Wege_Dezember.gps", "Volksbank_Syke_Zugang.txt", "Volksbank_Syke_PIN.txt", "Volksbank_Syke_Konto.pdf", "passwort_GMX.txt", "passwort_Apple.txt", "chat_Caro.db", "chat_Philipp.db", "kamera_live.mov", "mikrofon_live.m4a"],
+  ende: "Danke, Beate und Ralf."
+};
+let teile = [];
+try { teile = decodeURIComponent((location.hash || '').slice(1)).split('/'); } catch (e) {}
+
+/* Ein Fund: groß und lesbar. Dazwischen kleine Zeilen mit Dateien und kurzen Befehlen */
+const befehle = ['verbinde("203.0.113.7:4444")', 'for (foto of fotos) sende(foto)', 'oeffne("schluesselbund")', 'passwoerter.forEach(sende)', 'lies(nachrichten, "alle")', 'kamera.an = true', 'standort.merken()', 'while (true) kopiere(daten)', 'packe("alles.zip", "/' + nenn.toLowerCase() + '")'];
 const zwei = (n, l = 2) => String(n).padStart(l, '0');
 const zufall = n => Math.floor(Math.random() * n);
 const mb = (a, b) => (a + Math.random() * b).toFixed(1).replace('.', ',') + ' MB';
-const zeile = n => {
-  const d = document.createElement('div');
-  if (n % 5 === 4) { d.className = 'c'; d.textContent = '$ ' + befehle[Math.floor(n / 5) % befehle.length]; }
-  else {
-    const w = Math.random(), a = document.createElement('span'), b = document.createElement('em');
-    if (w < .55) { a.textContent = '↑ IMG_' + (1000 + zufall(4812)) + '.jpg'; b.textContent = mb(1.2, 3.4); }
-    else if (w < .74) { a.textContent = '↑ kontakt_' + zwei(1 + zufall(214), 3) + '.vcf'; b.textContent = '4 KB'; }
-    else if (w < .93) { a.textContent = '↑ nachrichten_' + (2019 + zufall(8)) + '-' + zwei(1 + zufall(12)) + '.db'; b.textContent = mb(3, 40); }
-    else { a.textContent = '↑ passwort_' + zwei(1 + zufall(37)) + '.txt'; b.textContent = '1 KB'; }
-    d.append(a, b);
-  }
-  log.appendChild(d);
-  if (log.childElementCount > 46) log.firstChild.remove();
-  if (n % 3 === 0) tick();
+const rein = d => { log.appendChild(d); if (log.childElementCount > 40) log.firstChild.remove(); };
+const fund = i => {
+  const d = document.createElement('div'), b = document.createElement('b'), e = document.createElement('em'), t = document.createElement('span');
+  d.className = 'f'; b.textContent = T.funde[i][0]; e.textContent = 'kopiert'; t.textContent = T.funde[i][1];
+  d.append(b, e, t); rein(d);
+  piep(150, .16, 'sine', .14); piep(75, .22, 'sine', .14);
 };
-
-const werte = [[4812, 2200, 5200], [214, 2200, 1700], [12406, 2500, 4300], [37, 3000, 2300]].map((w, i) => ({summe: w[0], ab: w[1], dauer: w[2], zahl: $('z' + i), balken: $('z' + i).parentNode.querySelector('u')}));
+const datei = n => {
+  const d = document.createElement('div'), a = document.createElement('span'), b = document.createElement('em');
+  d.className = 'd';
+  if (n % 4 === 3) { d.className = 'd c'; a.textContent = '$ ' + befehle[Math.floor(n / 4) % befehle.length]; }
+  else {
+    const eigen = T.dateien[n - Math.floor(n / 4)], w = Math.random();
+    a.textContent = '↑ ' + (eigen || (w < .55 ? 'IMG_' + (1000 + zufall(4812)) + '.jpg' : w < .75 ? 'kontakt_' + zwei(1 + zufall(214), 3) + '.vcf' : w < .93 ? 'nachrichten_' + (2019 + zufall(8)) + '-' + zwei(1 + zufall(12)) + '.db' : 'passwort_' + zwei(1 + zufall(37)) + '.txt'));
+    b.textContent = /\.(vcf|txt|gps)$/.test(a.textContent) ? (1 + zufall(6)) + ' KB' : mb(1.2, 6);
+  }
+  d.append(a, b); rein(d);
+  if (n % 2 === 0) tick();
+};
 const ALLES = 4812 + 214 + 12406 + 37;
+
+/* Ein tiefes Brummen, das langsam steigt, solange kopiert wird */
+let brummt = null;
+const brumm = () => {
+  if (!ac || !laut || brummt) return;
+  try {
+    const o = ac.createOscillator(), o2 = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(), s = ac.currentTime;
+    o.type = o2.type = 'sawtooth'; o.frequency.setValueAtTime(82, s); o.frequency.linearRampToValueAtTime(104, s + 11);
+    o2.frequency.setValueAtTime(82.9, s); o2.frequency.linearRampToValueAtTime(105.4, s + 11);
+    f.type = 'lowpass'; f.frequency.value = 520;
+    g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.1, s + 5);
+    o.connect(f); o2.connect(f); f.connect(g); g.connect(laut); o.start(); o2.start();
+    brummt = {o, o2, g};
+  } catch (e) {}
+};
+const ruhe = () => {
+  if (!brummt) return;
+  try { brummt.g.gain.cancelScheduledValues(ac.currentTime); brummt.g.gain.setTargetAtTime(.0001, ac.currentTime, .12); brummt.o.stop(ac.currentTime + .8); brummt.o2.stop(ac.currentTime + .8); } catch (e) {}
+  brummt = null;
+};
 
 /* Tippen wie an einer Konsole */
 const tippe = (el, text, takt, dann) => {
@@ -580,37 +644,56 @@ const los = () => {
   spaeter(2450, schreck);
 };
 
-/* 2 · Die Karte kippt, der Zähler läuft */
+/* 2 · Die Karte kippt, und jemand meldet sich */
 const schreck = () => {
-  const L = lauf, t0 = performance.now();
+  const L = lauf, t0 = performance.now(), zeilen = T.hallo.map(z => z.replace('{G}', nenn));
   body.dataset.akt = 'sog'; sog.hidden = false; start.classList.add('infiziert');
-  try { navigator.vibrate && navigator.vibrate(180); } catch (e) {}
-  let letzte = -999, n = 0, wechsel = 0;
-  const schritt = jetzt => {
-    if (L !== lauf) return;
-    const t = jetzt - t0, p = Math.min(1, t / 7400);
-    const dateien = Math.max(1, Math.round(ALLES * p * p * p));
-    $('mehr').textContent = dateien === 1 ? '+ 1 weitere Datei' : '+ ' + de(dateien) + ' weitere Dateien';
-    if (!ruhig && t < 2300 && t - wechsel > 70) { wechsel = t; zerfall(Math.min(1, t / 1700)); }
-    const abstand = ruhig ? 260 : Math.max(48, 250 - t / 7);
-    if (t - letzte > abstand && t < 7400) { letzte = t; zeile(n++); }
-    werte.forEach(w => {
-      const q = Math.min(1, Math.max(0, (t - w.ab) / w.dauer));
-      w.zahl.textContent = de(w.summe * (1 - (1 - q) * (1 - q)));
-      w.balken.style.transform = 'scaleX(' + q + ')';
-    });
-    if (t < 7600) requestAnimationFrame(schritt);
+  $('wer').textContent = geraet + (system ? ' · ' + system : '');
+  $('pt').textContent = T.von.replace('{G}', nenn);
+  try { navigator.vibrate && navigator.vibrate([140, 90, 280]); } catch (e) {}
+  brumm();
+  const kipp = jetzt => {
+    if (L !== lauf || ruhig) return;
+    const t = jetzt - t0;
+    zerfall(Math.min(1, t / 1100));
+    if (t < 1500) setTimeout(() => requestAnimationFrame(kipp), 70);
   };
-  requestAnimationFrame(schritt);
-  spaeter(2000, () => sog.classList.add('laeuft'));
-  spaeter(8000, () => sog.classList.add('still'));
-  spaeter(8900, schluss);
+  requestAnimationFrame(kipp);
+  const sag = i => {
+    const p = document.createElement('p');
+    if (i) $('hallo').children[i - 1].classList.remove('tippt');
+    if (i && i + 1 === zeilen.length) p.className = 'rot';
+    $('hallo').appendChild(p);
+    tippe(p, zeilen[i], 36, () => spaeter(i + 1 < zeilen.length ? 320 : 750, () => i + 1 < zeilen.length ? sag(i + 1) : klau()));
+  };
+  spaeter(850, () => sag(0));
 };
 
-/* 3 · Stille, dann zwei getippte Zeilen */
+/* 3 · Die Zahl läuft, und darunter steht, was gerade mitgeht */
+const klau = () => {
+  const L = lauf, t0 = performance.now(), DAUER = 5500, takt = (DAUER - 650) / T.funde.length;
+  sog.classList.add('klaut');
+  let f = 0, d = 0, letzte = 0;
+  const schritt = jetzt => {
+    if (L !== lauf) return;
+    const t = jetzt - t0, p = Math.min(1, t / DAUER);
+    $('pz').textContent = Math.floor(p * 100);
+    $('pd').textContent = de(ALLES * p) + ' von ' + de(ALLES) + ' Dateien kopiert';
+    $('strich').style.transform = 'scaleX(' + p + ')';
+    if (f < T.funde.length && t >= f * takt) { fund(f++); letzte = t + 60; }
+    else if (p < 1 && t - letzte > (ruhig ? 420 : 150)) { letzte = t; datei(d++); }
+    if (p < 1) return requestAnimationFrame(schritt);
+    sog.classList.add('voll'); piep(110, .5, 'sine', .16);
+    spaeter(850, () => { sog.classList.add('still'); ruhe(); });
+    spaeter(1650, schluss);
+  };
+  requestAnimationFrame(schritt);
+};
+
+/* Stille, dann zwei getippte Zeilen */
 const schluss = () => {
   sog.classList.add('ende');
-  tippe($('s1'), 'Übertragung abgeschlossen.', 36, () => {
+  tippe($('s1'), T.ende, 36, () => {
     spaeter(1700, () => {
       $('s1').classList.remove('tippt');
       tippe($('s2t'), 'Nur Spaß ', 85, () => {
@@ -652,7 +735,8 @@ const aufloesen = () => {
 
 /* 5 · Das Geschenk */
 const geschenk = () => {
-  stopp();
+  stopp(); ruhe();
+  try { sessionStorage.setItem('xmas', '1'); } catch (e) {}
   sog.hidden = true; start.hidden = true; $('geschenk').hidden = false;
   body.dataset.akt = 'geschenk'; scrollTo(0, 0);
   const schein = $('schein');
@@ -663,7 +747,9 @@ const geschenk = () => {
 $('los').addEventListener('click', los);
 $('weiter').addEventListener('click', geschenk);
 
-if (location.hash === '#geschenk') geschenk();
+let zurueck = false;
+try { zurueck = sessionStorage.getItem('xmas') && performance.getEntriesByType('navigation')[0].type === 'back_forward'; } catch (e) {}
+if (teile.includes('geschenk') || zurueck) geschenk();
 })();
 </script>
 </body>
